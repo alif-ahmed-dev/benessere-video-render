@@ -1,1 +1,27 @@
-IyBiZW5lc3NlcmUtdmlkZW8tcmVuZGVyCgpWaWRlbyByZW5kZXIgbWFjaGluZSBmb3IgQmVuZXNzZXJlIE9mZmljaWFsIOKAlCBhIEdpdEh1YiBBY3Rpb25zIGZyZWUgcnVubmVyCihgdWJ1bnR1LWxhdGVzdGAsIHB1YmxpYyByZXBvID0gZnJlZSBBY3Rpb25zIG1pbnV0ZXMpIHJlbmRlcnMgdGhlIGZhY2VsZXNzCnByb21vIHZpZGVvcyB3aXRoIEZGbXBlZyArIFBpbGxvdy4gTm8gcGFpZCBydW5uZXJzLCBubyBzZWxmLWhvc3RlZCBzZXR1cC4KCiMjIEhvdyB0byByZW5kZXIKCjEuIEdvIHRvICoqQWN0aW9ucyDihpIgUmVuZGVyIHZpZGVvIOKGkiBSdW4gd29ya2Zsb3cqKiAob3IgdHJpZ2dlciB2aWEgYGdoYCkuCjIuIFdhaXQgZm9yIHRoZSBqb2IgdG8gZmluaXNoLgozLiBEb3dubG9hZCB0aGUgYHByb21vLXZpZGVvLTMwcy12ZXJ0aWNhbC12M2AgYXJ0aWZhY3QgZnJvbSB0aGUgcnVuIHBhZ2UuCgojIyBMYXlvdXQgKG1pcnJvcnMgdGhlIGxvY2FsIGtpdCBmb2xkZXIgc28gYHYzL2J1aWxkX3YzLnB5YCBydW5zIGFzLWlzKQoKLSBgdjMvYnVpbGRfdjMucHlgIOKAlCB0aGUgdjMgbW90aW9uLWdyYXBoaWNzIGV4cGxhaW5lciBidWlsZCAoMzAgcywgMTA4MMOXMTkyMCkuCiAgV29yZCB0aW1pbmdzIGFyZSBoYXJkY29kZWQgaW4gdGhlIHNjcmlwdDsgbm8gV2hpc3BlciByZS1ydW4gbmVlZGVkLgotIGB2My92b2ljZS12My5tcDNgIOKAlCB2b2ljZW92ZXIgKFJ1bWkgVFRTLCBwcmUtcmVuZGVyZWQpLgotIGB2My9jYXJkcy9jb3Zlci5wbmdgIOKAlCBjb3ZlciBjYXJkIHVzZWQgaW4gdGhlIG9wZW5pbmcgc2VnbWVudC4KLSBgdjIvZm9udHMvKi50dGZgIOKAlCBNb250c2VycmF0IEJvbGQgLyBFeHRyYUJvbGQgLyBSZWd1bGFyIChPRkwpLgotIGB2Mi9hc3NldHMvY2xpcC00NTAzOS5tcDRgIOKAlCByZWFsIE1peGtpdCBzdG9jayBmb290YWdlIChmcmVlIGxpY2VuY2UpLgotIGB2Mi9raXQtcGFnZS0qLnBuZ2Ag4oCUIHRoZSBraXQncyBhY3R1YWwgQ2FudmEgcGFnZXMgc2hvd24gd2hlbiBuYW1lZC4KLSBgdjIvbXVzaWMtNjQ0Lm1wM2Ag4oCUIE1peGtpdCBtdXNpYyBiZWQgKGZyZWUgbGljZW5jZSkuCi0gYGd1bXJvYWQtY292ZXItMTI4MHg3MjAucG5nYCDigJQga2l0IGNvdmVyLCB1c2VkIG9uIHRoZSBlbmQgY2FyZC4KLSBgLmdpdGh1Yi93b3JrZmxvd3MvcmVuZGVyLnltbGAg4oCUIHRoZSByZW5kZXIgd29ya2Zsb3cuCgpPdXRwdXQ6IGBwcm9tby12aWRlby0zMHMtdmVydGljYWwtdjMubXA0YCBhdCB0aGUgcmVwbyByb290LCB1cGxvYWRlZCBhcyBhCndvcmtmbG93IGFydGlmYWN0Lgo=
+# benessere-video-render
+
+Video render machine for Benessere Official — a GitHub Actions free runner
+(`ubuntu-latest`, public repo = free Actions minutes) renders the faceless
+promo videos with FFmpeg + Pillow. No paid runners, no self-hosted setup.
+
+## How to render
+
+1. Go to **Actions → Render video → Run workflow** (or trigger via `gh`).
+2. Wait for the job to finish.
+3. Download the `promo-video-30s-vertical-v3` artifact from the run page.
+
+## Layout (mirrors the local kit folder so `v3/build_v3.py` runs as-is)
+
+- `v3/build_v3.py` — the v3 motion-graphics explainer build (30 s, 1080×1920).
+  Word timings are hardcoded in the script; no Whisper re-run needed.
+- `v3/voice-v3.mp3` — voiceover (Rumi TTS, pre-rendered).
+- `v3/cards/cover.png` — cover card used in the opening segment.
+- `v2/fonts/*.ttf` — Montserrat Bold / ExtraBold / Regular (OFL).
+- `v2/assets/clip-45039.mp4` — real Mixkit stock footage (free licence).
+- `v2/kit-page-*.png` — the kit's actual Canva pages shown when named.
+- `v2/music-644.mp3` — Mixkit music bed (free licence).
+- `gumroad-cover-1280x720.png` — kit cover, used on the end card.
+- `.github/workflows/render.yml` — the render workflow.
+
+Output: `promo-video-30s-vertical-v3.mp4` at the repo root, uploaded as a
+workflow artifact.
