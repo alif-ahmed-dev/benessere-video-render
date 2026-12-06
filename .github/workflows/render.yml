@@ -1,0 +1,42 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Runner specs
+        run: |
+          echo "CPUs: $(nproc)"
+          lscpu | grep -E "Model name|^CPU\(s\):" || true
+          free -h
+          python3 --version
+          ffmpeg -version | head -1 || echo "ffmpeg NOT preinstalled"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet Pillow
+
+      - name: Render v3 (timed)
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          START=$(date +%s)
+          python3 v3/build_v3.py
+          END=$(date +%s)
+          echo "RENDER_SECONDS=$((END - START))"
+          ls -lh promo-video-30s-vertical-v3.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 promo-video-30s-vertical-v3.mp4
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: promo-video-30s-vertical-v3
+          path: promo-video-30s-vertical-v3.mp4
+          if-no-files-found: error
