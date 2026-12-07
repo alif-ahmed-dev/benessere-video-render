@@ -1,0 +1,1 @@
+{"dependencies":{"@remotion/cli":"^4.0.548","react":"^18.3.1","react-dom":"^18.3.1","remotion":"^4.0.548"},"description":"Reusable Remotion template for Benessere Official product promos — one config file per video","license":"MIT","name":"benessere-promo-template","scripts":{"render":"python3 build.py","render-test":"python3 build.py --frames 0-299 --silent"},"version":"1.0.0"}
