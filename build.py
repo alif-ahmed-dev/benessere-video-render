@@ -191,7 +191,34 @@ def main():
         # the pop snapped f69 -> f68 = 2.276s (Oak badge, on the ",350"
         # word), the first count-down tick f123 = 4.087s (on the
         # "overdue" word onset). See the snap table in qa/sound-plan.md.
-        dips = {("pop", 2.276): "volume=0.30", ("tick", 4.087): "volume=0.50"}
+        dips = {("pop", 2.276): "volume=0.30", ("tick", 4.087): "volume=0.50",
+                # Round 7 (fix 4b, loudness): the mid-scene face-flip
+                # click at 8.661s (film f260) is the mix-pre TP driver
+                # (peak 1.414 with the voice) and caps loudnorm's gain,
+                # so final I lands just outside the gate. Dipping it to
+                # 1.2 (-2 dB) buys loudness headroom; it is NOT a cut hit
+                # (the f238 cut click at 7.964 stays at 1.5) and its
+                # timing is unchanged.
+                ("click", 8.661): "volume=1.2"}
+        # Round 7 (fix 4a/4b): per-PLACEMENT boosts — the cut hits that
+        # still measured under +6 dB in acceptance (iv). Keyed by (kind,
+        # config time in seconds), applied AFTER the dips (a boost
+        # replaces the kind gain, same as a dip). Every boosted peak is
+        # kept under the check-14 cap: the gate measures the SFX track
+        # as s16le-16k < 0.99, which is a 1.400 cap in f32le-16k units
+        # (ffmpeg's stereo->mono downmix applies -3 dB for integer
+        # output only). Current track peak 1.394 (the f51 pile) — so
+        # NOTHING in the f51 pile (bass/pop/softPop at 1.672s) can be
+        # boosted. Boostable: whoosh@7.933 (file -3.9 dBFS, 0.64 x 2.0
+        # = 1.28), bass@10.733 (0.99 x 1.35 = 1.34), bass@17.433
+        # (0.99 x 1.35 = 1.34), pop@12.817 the new pill pop (0.89 x 1.5
+        # = 1.34). The f238 click (0.92 x 1.5 = 1.38) is NOT boosted —
+        # it is already at the cap; the f238 cut is carried by the
+        # voice-makeup cut + the whoosh moved onto the cut instead.
+        boosts = {("whoosh", 7.933): "volume=2.0",
+                  ("bass", 10.733): "volume=1.35",
+                  ("bass", 17.433): "volume=1.35",
+                  ("pop", 12.817): "volume=1.5"}
         # Round 4b (gate check 12): the tick dip was 0.40 — the dipped tick
         # measured 0.025 vs the check's 0.026 threshold (JUST below, by
         # 0.001). 0.50 lifts it to ~0.031, above the threshold, while still
@@ -215,6 +242,10 @@ def main():
                 # `t` is the loop variable; fixed before the re-run.)
                 if (kind, round(t, 3)) in dips:
                     vol = f",{dips[(kind, round(t, 3))]}"
+                # Round 7 (fix 4a/4b): a per-placement boost replaces the
+                # kind gain for the four cut-hit placements above.
+                if (kind, round(t, 3)) in boosts:
+                    vol = f",{boosts[(kind, round(t, 3))]}"
                 # Round 3 (pro-video-editor QA: 2-5ms crossfade on every
                 # cut): a 4ms fade-in on every placed SFX so no onset
                 # clicks. The fade is on the source file, BEFORE the
@@ -275,23 +306,43 @@ def main():
     # first; with it the voice alone measures -14.50 LUFS / -1.50 dBTP
     # and the final mix lands on target. Timing is unchanged (the
     # compressor adds no delay), so all Whisper word times still hold.
+    # Round 7 (fix 4b): makeup 8 -> 2. NOTE: ffmpeg's acompressor
+    # `makeup` is a LINEAR factor (range 1-64; 0 is out of range), not
+    # dB — makeup 8 was x8 (+18 dB), makeup 2 is x2 (+6 dB), so this
+    # is a 12 dB cut on the voice. E2 measured the effect: voice-pad
+    # peak 1.663 -> 1.059, mix-pre I -7.03 -> -18.00, and the f238 cut
+    # still measured +1.7 dB in every method-2 window — the click
+    # (1.38 float) is at the check-14 cap and cannot be boosted, so
+    # the voice must fall for the cut hits to stand out. The compressor
+    # still tames the raw Rumi peakiness (threshold/ratio unchanged);
+    # only the makeup is cut. Loudnorm restores the overall -14 LUFS
+    # level, so the voice stays equally loud on average — only its
+    # peaks drop. E2 also showed the cost: with the voice quieter, the
+    # SFX piles dominate mix-pre TP and loudnorm's TP ceiling caps the
+    # gain (E2 final I=-16.03, just outside the gate) — so the loudnorm
+    # TP target is raised -1.5 -> -1.0 below (the gate allows TP <=
+    # -1.0), which buys ~0.5 dB of gain back. Re-measure loudness + TP.
+    # Makeup 1 (x1, no makeup) was REJECTED: it would drop the voice
+    # another ~6 dB and push final I to ~-18, a gate fail.
+    duck = ("volume='1-0.65*max(0,1-abs(t-1.70)/0.06)"
+            "-0.65*max(0,1-abs(t-10.73)/0.06)"
+            "-0.5*max(0,1-abs(t-15.40)/0.06)"
+            "-0.5*max(0,1-abs(t-17.20)/0.06)':eval=frame,")
+    run(["ffmpeg", "-y", "-v", "error", "-i", voice, "-af",
+         f"acompressor=threshold=0.125:ratio=4:attack=5:release=150:makeup=2,"
+         f"adelay={off_ms}|{off_ms},apad=whole_dur={dur},{duck}afade=t=in:st={audio['voiceOffsetSec']}:d=0.005", voice_pad])
     # Round 4 (fix H): brief voice ducks at the 4 gap cuts (f51/322/462/
     # 516 — mix times 1.70/10.73/15.40/17.20s), so the cut-hit SFX
     # transient reads against the voice instead of under it. Each dip is
     # a 0.12s triangle, 0.5 deep (-6 dB), placed AFTER adelay so `t` is
-    # mix time. The f238 cut is EXCLUDED: the word "One" starts exactly
+    # mix time. Round 7 (fix 4b): the f51 and f322 ducks are deepened
+    # to 0.65 (-9.6 dB) — the two cuts whose basses sit in the gaps and
+    # still measured under +6 dB; the f462/f516 ducks stay 0.5. The f238 cut is EXCLUDED: the word "One" starts exactly
     # on it, and ducking there would eat the word (the whoosh + the f239
     # click carry that cut instead). All four dipped cuts sit in
     # inter-word gaps (f52-59, f320-328, f448-467, f512-523). Round 6:
     # cuts moved with the splice (was f51/329/467/522 -> 1.70/10.97/
     # 15.57/17.40s).
-    duck = ("volume='1-0.5*max(0,1-abs(t-1.70)/0.06)"
-            "-0.5*max(0,1-abs(t-10.73)/0.06)"
-            "-0.5*max(0,1-abs(t-15.40)/0.06)"
-            "-0.5*max(0,1-abs(t-17.20)/0.06)':eval=frame,")
-    run(["ffmpeg", "-y", "-v", "error", "-i", voice, "-af",
-         f"acompressor=threshold=0.125:ratio=4:attack=5:release=150:makeup=8,"
-         f"adelay={off_ms}|{off_ms},apad=whole_dur={dur},{duck}afade=t=in:st={audio['voiceOffsetSec']}:d=0.005", voice_pad])
 
     # mix: duck music under voice, add sfx -> mix-pre.wav, then TWO-PASS
     # loudnorm (measure, then dynamic normalize). Single-pass loudnorm
@@ -327,10 +378,22 @@ def main():
     ln2 = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={ms['input_i']}:"
            f"measured_TP={ms['input_tp']}:measured_LRA={ms['input_lra']}:"
            f"measured_thresh={ms['input_thresh']}:offset={ms['target_offset']}:"
-           # dynamic loudnorm alone does NOT hold the true-peak ceiling
-           # (measured +2.29 dBTP after it): the hard limiter after it is
-           # what guarantees TP, at -6 dBFS sample ceiling.
-           f"linear=false,alimiter=limit=0.50:level=false")
+           # Round 7 (fix 4b): TP target -1.5 -> -1.0 was TRIED in E3
+           # and REVERTED — it bought no gain (E3 final I=-16.13 vs
+           # E2 -16.03 with TP -1.5) and it eats TP headroom on the GH
+           # render. The -1.5 target is the round-6 value, proven to
+           # pass on GH (TP -3.09 dBTP).
+           # Round 7 (fix 4b): linear=true — STATIC gain. The dynamic mode
+           # (linear=false) applies time-varying gain that ducks exactly
+           # at loud transients, so the cut-hit SFX peaks were suppressed
+           # in the final mix (round-6 acceptance (iv) measured ~0 dB at
+           # every cut despite the SFX track itself peaking near full
+           # scale). With a static gain the SFX/voice balance of the
+           # mix-pre is preserved into the final mix; the two-pass
+           # measured values still land loudness on target, and the
+           # alimiter below still guarantees the true-peak ceiling.
+           # Re-measure loudness + TP after any gain change.
+           f"linear=true,alimiter=limit=0.50:level=false")
     run(["ffmpeg", "-y", "-v", "error", "-i", mix_pre, "-af", ln2,
          "-t", str(dur), audio_final])
 

@@ -38,9 +38,11 @@ export const AgitateScene: React.FC = () => {
 	];
 	// Round 6 (fix 4): the -$640 SLAMS (no count-down — June profit
 	// was never $0, so counting $0 -> -$640 was false). Scene-local
-	// f77 = film f128, 5f after the OVERDUE headline, inside the
-	// "overdue" word (f123-156).
-	const negS = slam(f, fps, 77);
+	// f73 = film f124, 1f after the OVERDUE headline (f123), inside the
+	// "overdue" word (f123-156). Round 7 (fix 4c): moved f77 -> f73 —
+	// the round-6 slam landed f128, 5f after the word start, outside
+	// the gate's +-2f sync tolerance (word starts f123).
+	const negS = slam(f, fps, 73);
 	const subO = interpolate(f, [112, 120], [0, 1], { // round 6: film f163-171, ON "Every" f163
 		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
