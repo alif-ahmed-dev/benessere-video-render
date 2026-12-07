@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Render the V14 MIDDLE promo (28 s, 1080x1920, 30 fps).
+"""Render the V15 SYNC-FIX promo (17 s, 1080x1920, 30 fps).
 
-  python3 build.py                  # full 28s video + audio
+  python3 build.py                  # full 17s video + audio
   python3 build.py --silent         # video only, no audio mix
   python3 build.py --frames 0-299   # test render (first 10s), silent unless --with-audio
   python3 build.py --out my-video.mp4
@@ -11,13 +11,13 @@ Pipeline:
      Local VM: --concurrency=1 (2 crashed the browser). GitHub runner:
      concurrency 2 is fine (4 CPU / 15 GB).
   2. ffmpeg audio — SIMPLE on purpose (the round-6/7 lesson):
-     voice (already loudnormed to I=-16 at assembly) + exactly 3 SFX
-     from config (softPop at the dashboard cut, bass at the $2,015
-     landing, pop at the $24 reveal), modest gains, 4 ms fade-in,
-     amix, safety limiter at 0.98. NO final loudnorm, NO compressor,
-     NO ducking — the round-6/7 chain re-normalised every SFX gain
-     away, so the +6 dB bar was reachable in stems only. Three short
-     SFX cannot move the integrated loudness materially.
+     voice (already loudnormed to I=-16 at assembly) + exactly 2 SFX
+     pops from config (mid-pause before "One sheet." and mid-pause
+     before "$24"), modest gain, 4 ms fade-in, amix, safety limiter
+     at 0.98. NO final loudnorm, NO compressor, NO ducking — the
+     round-6/7 chain re-normalised every SFX gain away, so the +6 dB
+     bar was reachable in stems only. Two short SFX cannot move the
+     integrated loudness materially.
   3. Mux + measure (loudness / true peak) and report.
 No bottom captions — all text is kinetic motion text inside the
 composition (AL's rule, v5+).
@@ -58,11 +58,11 @@ def read_config():
         cfg[key] = float(m.group(1)) if m else 0
     m = re.search(r"voice:\s*'([^']+)'", src)
     cfg["voice"] = m.group(1) if m else None
-    for key in ["pop", "bass", "softPop"]:
+    for key in ["pop"]:
         m = re.search(rf"{key}AtSec:\s*\[([^\]]+)\]", src, re.S)
         cfg[key] = [float(x) for x in m.group(1).split(",") if x.strip()] if m else []
     m = re.search(r"durationFrames:\s*(\d+)", src)
-    cfg["frames"] = int(m.group(1)) if m else 840
+    cfg["frames"] = int(m.group(1)) if m else 510
     return cfg
 
 
@@ -79,7 +79,7 @@ def main():
 
     cfg = read_config()
     dur = cfg["frames"] / 30.0
-    out = args.out or os.path.join(D, "out", "promo-28s-vertical.mp4")
+    out = args.out or os.path.join(D, "out", "promo-17s-vertical.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     silent = os.path.join(D, "out", "video-silent.mp4")
 
@@ -107,9 +107,10 @@ def main():
         return
 
     # --- 2. audio ------------------------------------------------------
-    # V14: voice + 3 SFX only. Voice is already I=-16 (assembly step);
-    # the SFX are punctuation, not a bed. No loudnorm, no compressor,
-    # no ducking on the final mix. One safety limiter (0.98) only.
+    # V15: voice + 2 SFX pops only. Voice is already I=-16 (assembly
+    # step); the SFX are punctuation, not a bed. No loudnorm, no
+    # compressor, no ducking on the final mix. One safety limiter
+    # (0.98) only.
     assets = os.path.join(D, "assets")
     voice = os.path.join(assets, cfg["voice"]) if cfg["voice"] else None
     if not voice or not os.path.exists(voice):
@@ -119,9 +120,7 @@ def main():
 
     # (kind, file, gain) — gains modest: the SFX sit under the voice.
     sfx_files = {
-        "softPop": (os.path.join(assets, "sfx-pop.wav"), 0.8),
-        "bass": (os.path.join(assets, "sfx-bass.wav"), 1.0),
-        "pop": (os.path.join(assets, "sfx-pop.wav"), 0.85),  # V14: 0.85, not 1.0 — at 1.0 the pop summed with the "Twenty-four" onset and the final TP hit +0.10 dB
+        "pop": (os.path.join(assets, "sfx-pop.wav"), 0.7),  # V15: 0.7, not 0.85 — first mix measured TP +0.23 dBTP
     }
     inputs = ["-i", voice]
     idx = {"voice": 0}
@@ -133,7 +132,7 @@ def main():
         idx[k] = i
 
     parts, labels = [], []
-    # voice first, at its configured offset (0 in V14)
+    # voice first, at its configured offset (0 in V15)
     off = int(cfg["voiceOffsetSec"] * 1000)
     parts.append(f"[0:a]adelay={off}|{off},apad=whole_dur={dur}[v]")
     labels.append("[v]")
@@ -143,11 +142,8 @@ def main():
             continue
         for t in cfg.get(kind, []):
             ms = int(t * 1000)
-            # 4 ms fade-in so no onset clicks (v11 rule); bass fades out
-            # 0.30-0.55 s so its 0.8 s ring does not bleed into the pause.
-            extra = ",afade=t=out:st=0.3:d=0.25" if kind == "bass" else ""
             parts.append(
-                f"[{idx[kind]}:a]afade=t=in:st=0:d=0.004{extra},"
+                f"[{idx[kind]}:a]afade=t=in:st=0:d=0.004,"
                 f"adelay={ms}|{ms},volume={gain},apad=whole_dur={dur}[s{n}]")
             labels.append(f"[s{n}]")
             n += 1

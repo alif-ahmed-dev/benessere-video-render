@@ -1,37 +1,43 @@
-// Main composition — scenes are laid out from CONFIG.scenes only.
+// Main composition — V15: the voice is the master clock.
+// Sequences are laid out from CONFIG.SENTENCES only: one visual per
+// sentence, the visual changes ONLY when the sentence changes.
 // A new video = edit config.ts. No code changes here.
 import React from 'react';
 import {Sequence} from 'remotion';
-import {CONFIG} from './config';
-import {AgitateScene} from './scenes/AgitateScene';
-import {BarChartScene} from './scenes/BarChartScene';
-import {CTAScene} from './scenes/CTAScene';
-import {HookScene} from './scenes/HookScene';
-import {LineGraphScene} from './scenes/LineGraphScene';
-import {SolveScene} from './scenes/SolveScene';
+import {SENTENCES} from './config';
+import {
+	S1Phone,
+	S2Overdue,
+	S3WhoPaid,
+	S4Sheet,
+	S6Profit,
+	S7Price,
+} from './scenes/SentenceScenes';
 
 const SCENES = {
-	hook: HookScene,
-	agitate: AgitateScene,
-	solve: SolveScene,
-	bars: BarChartScene,
-	line: LineGraphScene,
-	cta: CTAScene,
+	phone: S1Phone,
+	overdue: S2Overdue,
+	whopaid: S3WhoPaid,
+	sheet: S4Sheet,
+	profit: S6Profit,
+	price: S7Price,
 } as const;
 
 export const Main: React.FC = () => {
-	let from = 0;
 	return (
 		<>
-			{CONFIG.scenes.map((s, i) => {
+			{SENTENCES.map((s) => {
 				const Scene = SCENES[s.type];
-				const el = (
-					<Sequence key={i} from={from} durationInFrames={s.frames} name={s.type}>
+				return (
+					<Sequence
+						key={s.id}
+						from={s.from}
+						durationInFrames={s.frames}
+						name={s.id}
+					>
 						<Scene />
 					</Sequence>
 				);
-				from += s.frames;
-				return el;
 			})}
 		</>
 	);
