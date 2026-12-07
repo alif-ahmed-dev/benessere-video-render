@@ -2,6 +2,10 @@
 # Upload this file via the GitHub web UI (the API returns 403 for workflow
 # files). Trigger: Actions tab -> "Render promo" -> Run workflow.
 # The repo must contain this template (package.json, src/, public/, assets/).
+# After rendering, the runner commits the MP4 back to the repo under
+# renders/ (using the built-in GITHUB_TOKEN, no secrets needed), so the
+# video can be fetched with plain curl from raw.githubusercontent.com —
+# no artifact download, nothing ever lands on AL's laptop.
 name: Render promo
 
 on:
@@ -19,6 +23,8 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,6 +54,15 @@ jobs:
             -show_entries stream=width,height,codec_name \
             -of default=noprint_wrappers=1 output/promo-30s-vertical.mp4
           ls -la output/
+      - name: Publish MP4 to repo
+        run: |
+          mkdir -p renders
+          cp output/promo-30s-vertical.mp4 renders/promo-30s-vertical-v12.mp4
+          git config user.name "muse-render-bot"
+          git config user.email "muse-render-bot@users.noreply.github.com"
+          git add renders/promo-30s-vertical-v12.mp4
+          git commit -m "Render promo (run ${{ github.run_number }})" || echo "no changes to commit"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: promo-video
