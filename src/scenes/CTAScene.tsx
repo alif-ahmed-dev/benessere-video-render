@@ -35,7 +35,7 @@ export const CTAScene: React.FC = () => {
 	const f = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const {cta, proof, url, brand} = CONFIG;
-	const cam = interpolate(f, [0, 384], [1, 1.03]); // round 6: scene 384f
+	const cam = interpolate(f, [0, 180], [1, 1.03]); // V14: scene 180f
 	const coverS = slam(f, fps, cta.coverAt);
 	const linkS = slam(f, fps, cta.linkAt);
 	const logoS = interpolate(f, [cta.logoAt, cta.logoAt + 12], [0.5, 1], {
@@ -75,7 +75,7 @@ export const CTAScene: React.FC = () => {
 	const repop = (at: number) => 1 + 0.12 * Math.max(0, 1 - Math.abs(f - at) / 12);
 	// Ken Burns on the cover — capped at 1.01: at 1.06 the zoom cropped
 	// the cover's own edge text ("Sample data included", f650 still).
-	const kb = interpolate(f, [0, 384], [1, 1.01], { // round 6: scene 384f
+	const kb = interpolate(f, [0, 180], [1, 1.01], { // V14: scene 180f
 		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
 		easing: Easing.inOut(Easing.quad),
@@ -292,9 +292,9 @@ export const CTAScene: React.FC = () => {
 						}}
 					>
 						{[
-							{txt: 'See', at: 124},
-							{txt: 'every', at: 129},
-							{txt: 'dollar.', at: 147},
+							{txt: 'See', at: 120}, // V14: RMS onset 26.00 s
+							{txt: 'every', at: 137}, // V14: RMS onset 26.55 s
+							{txt: 'dollar.', at: 148}, // V14: RMS onset 26.94 s
 						].map((w) => {
 							if (f < w.at) return null;
 							const s = slam(f, fps, w.at);

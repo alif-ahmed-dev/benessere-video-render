@@ -27,7 +27,7 @@ export const BarChartScene: React.FC = () => {
 	const f = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const {bars} = CONFIG;
-	const cam = interpolate(f, [0, 140], [1, 1.03]); // round 6: scene 140f
+	const cam = interpolate(f, [0, 120], [1, 1.03]); // V14: scene 120f
 	// Count-up $0 -> $21,150, STEPPED (round 6, fix 1): phase 1 races
 	// $0->$21,000 by "$21" end (scene-local f16 = film f338), phase 2
 	// creeps $21,000->$21,150 by ",150" end (scene-local f54 = film
@@ -61,7 +61,7 @@ export const BarChartScene: React.FC = () => {
 		<AbsoluteFill style={{transform: `scale(${cam})`}}>
 			<DarkGlassBg />
 			<Bug light />
-			<ContentExit duration={140}>
+			<ContentExit duration={120}>
 				<div
 					style={{
 						position: 'absolute',

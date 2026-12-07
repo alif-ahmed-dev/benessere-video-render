@@ -27,9 +27,9 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 export const AgitateScene: React.FC = () => {
 	const f = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const cam = interpolate(f, [0, 187], [1, 1.04]); // round 6: scene 187f
-	const headS = slam(f, fps, 72); // scene-local f72 = film f123, ON "overdue" (round 6, fix 3)
-	const amountS = slam(f, fps, 8); // scene-local f8 = film f59 ($1,350)
+	const cam = interpolate(f, [0, 195], [1, 1.04]); // V14: scene 195f
+	const headS = slam(f, fps, 63); // V14: scene-local f63 = film f153, ON "overdue" (RMS onset 5.10 s)
+	const amountS = slam(f, fps, 2); // V14: scene-local f2 = film f92, ON the "$1,350" phrase start (RMS 3.05 s)
 	// Round 4 (fix D): the 'Jun · $0' pill is GONE — it read as "June
 	// collected $0" and contradicted the $2,400 June bar. The one pill
 	// left, 'Oak Ave · $0', already says it (Oak's June rent is $0).
@@ -42,8 +42,8 @@ export const AgitateScene: React.FC = () => {
 	// "overdue" word (f123-156). Round 7 (fix 4c): moved f77 -> f73 —
 	// the round-6 slam landed f128, 5f after the word start, outside
 	// the gate's +-2f sync tolerance (word starts f123).
-	const negS = slam(f, fps, 73);
-	const subO = interpolate(f, [112, 120], [0, 1], { // round 6: film f163-171, ON "Every" f163
+	const negS = slam(f, fps, 64); // V14: 1f after the OVERDUE headline
+	const subO = interpolate(f, [118, 126], [0, 1], { // V14: film f208-216, ON "You don't know" (RMS 7.05 s)
 		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
 	});
@@ -52,14 +52,14 @@ export const AgitateScene: React.FC = () => {
 		<AbsoluteFill style={{transform: `scale(${cam})`}}>
 			<Bg />
 			<Bug />
-			<ContentExit duration={187}>
+			<ContentExit duration={195}>
 				{/* headline — big centre word + small satellite (minimal-premium).
 				    Round 2 (B2): recap reworded + moved INSIDE the safe zone
 				    (top 255); OVERDUE top edge clears y250. Round 6 (fix 3):
 				    the headline slams ON "overdue" (film f123, scene-local
 				    f72) — it used to slam on the cut f51, 2.4s before the
 				    word. Gated: nothing at the top until the word. */}
-				{f < 72 ? null : (
+				{f < 63 ? null : (
 					<div
 						style={{
 							position: 'absolute',
@@ -154,7 +154,7 @@ export const AgitateScene: React.FC = () => {
 				    was never $0). Round 6 (fix 4): scene-local f77 = film
 				    f128, inside the "overdue" word. The math line states
 				    June expenses ($3,040), so the -$640 is explained. */}
-				{f < 77 ? null : (
+				{f < 64 ? null : (
 					<div
 						style={{
 							position: 'absolute',

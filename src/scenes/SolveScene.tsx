@@ -35,13 +35,13 @@ export const SolveScene: React.FC = () => {
 	const headS = slam(f, fps, 0);
 	const subS = slam(f, fps, 10); // "EVERY DOLLAR, SEEN." f248
 	const rowAt = [7, 21, 45, 66]; // film f245/259/283/304 — on spreadsheet/rent/bill/repair
-	const grow = interpolate(f, [0, 84], [1, 1.03]);
+	const grow = interpolate(f, [0, 120], [1, 1.03]); // V14: scene 120f
 	const breathe = 1 + Math.sin(f / 22) * 0.012;
 	return (
 		<AbsoluteFill>
 			<Bg />
 			<Bug />
-			<ContentExit duration={84}>
+			<ContentExit duration={120}>
 				<div
 					style={{
 						position: 'absolute',

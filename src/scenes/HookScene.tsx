@@ -39,7 +39,7 @@ export const HookScene: React.FC = () => {
 		<AbsoluteFill style={{transform: `scale(${cam})`}}>
 			<DarkGlassBg />
 			<Bug light />
-			<ContentExit duration={51}>
+			<ContentExit duration={90}>
 				{/* slam line 1 — ON "June" (f12). NEVER is the green word. */}
 				<div
 					style={{

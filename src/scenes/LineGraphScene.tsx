@@ -96,7 +96,7 @@ export const LineGraphScene: React.FC = () => {
 		<AbsoluteFill>
 			<DarkGlassBg />
 			<Bug light />
-			<ContentExit duration={54}>
+			<ContentExit duration={135}>
 				<div
 					style={{
 						position: 'absolute',
@@ -401,7 +401,7 @@ export const LineGraphScene: React.FC = () => {
 					>
 						${total.toLocaleString('en-US')}
 					</div>
-					{f >= 32 ? (
+					{f >= line.totalAt + line.totalFrames ? ( // V14: label appears only once the count lands
 						<>
 							<div style={{fontSize: 38, fontWeight: 700, color: 'rgba(253,251,246,0.7)'}}>
 								total profit · 6 months
