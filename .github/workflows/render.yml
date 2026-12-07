@@ -1,42 +1,55 @@
-name: Render video
+# Render a promo video on the GitHub Actions runner (4 CPU / 15 GB).
+# Upload this file via the GitHub web UI (the API returns 403 for workflow
+# files). Trigger: Actions tab -> "Render promo" -> Run workflow.
+# The repo must contain this template (package.json, src/, public/, assets/).
+name: Render promo
 
 on:
   workflow_dispatch:
+    inputs:
+      frames:
+        description: 'Frame range, e.g. 0-899 (full) or 0-299 (10s test)'
+        required: false
+        default: '0-899'
+      silent:
+        description: 'Silent render (no audio mix)? true/false'
+        required: false
+        default: 'false'
 
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out
-        uses: actions/checkout@v4
-
-      - name: Runner specs
-        run: |
-          echo "CPUs: $(nproc)"
-          lscpu | grep -E "Model name|^CPU\(s\):" || true
-          free -h
-          python3 --version
-          ffmpeg -version | head -1 || echo "ffmpeg NOT preinstalled"
-
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          python3 -m pip install --quiet Pillow
-
-      - name: Render v3 (timed)
+          npm ci
+          npx remotion browser install
+      - name: Runner specs
         run: |
-          cd "$GITHUB_WORKSPACE"
-          START=$(date +%s)
-          python3 v3/build_v3.py
-          END=$(date +%s)
-          echo "RENDER_SECONDS=$((END - START))"
-          ls -lh promo-video-30s-vertical-v3.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 promo-video-30s-vertical-v3.mp4
-
-      - name: Upload rendered video
-        uses: actions/upload-artifact@v4
+          echo "CPUs: $(nproc)"
+          lscpu | head -5
+          free -h
+          ffmpeg -version | head -1
+      - name: Render video
+        run: |
+          cd ${{ github.workspace }}
+          time python3 build.py --frames ${{ inputs.frames }} \
+            $([ "${{ inputs.silent }}" = "true" ] && echo --silent) \
+            --concurrency 2 --out output/promo-30s-vertical.mp4
+      - name: Verify
+        run: |
+          ffprobe -v error -show_entries format=duration \
+            -show_entries stream=width,height,codec_name \
+            -of default=noprint_wrappers=1 output/promo-30s-vertical.mp4
+          ls -la output/
+      - uses: actions/upload-artifact@v4
         with:
-          name: promo-video-30s-vertical-v3
-          path: promo-video-30s-vertical-v3.mp4
-          if-no-files-found: error
+          name: promo-video
+          path: output/promo-30s-vertical.mp4
+          retention-days: 7
