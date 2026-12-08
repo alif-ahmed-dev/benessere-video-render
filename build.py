@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Render the V15 SYNC-FIX promo (17 s, 1080x1920, 30 fps).
+"""Render the V16 promo (20.5 s, 1080x1920, 30 fps) — built FROM the
+52-video study (reference-study.md, patterns 1-64).
 
-  python3 build.py                  # full 17s video + audio
+  python3 build.py                  # full 20.5s video + audio
   python3 build.py --silent         # video only, no audio mix
   python3 build.py --frames 0-299   # test render (first 10s), silent unless --with-audio
   python3 build.py --out my-video.mp4
@@ -10,17 +11,13 @@ Pipeline:
   1. Remotion render (silent) with the stock chrome-headless-shell.
      Local VM: --concurrency=1 (2 crashed the browser). GitHub runner:
      concurrency 2 is fine (4 CPU / 15 GB).
-  2. ffmpeg audio — SIMPLE on purpose (the round-6/7 lesson):
-     voice (already loudnormed to I=-16 at assembly) + exactly 2 SFX
-     pops from config (mid-pause before "One sheet." and mid-pause
-     before "$24"), modest gain, 4 ms fade-in, amix, safety limiter
-     at 0.98. NO final loudnorm, NO compressor, NO ducking — the
-     round-6/7 chain re-normalised every SFX gain away, so the +6 dB
-     bar was reachable in stems only. Two short SFX cannot move the
-     integrated loudness materially.
+  2. ffmpeg audio — VOICE ONLY (V16: NO SFX at all — pattern 7,
+     references have no isolated pops; rhythm comes from the voice
+     cadence; no music — halal). The voice is already loudnormed to
+     I=-16 at assembly (assemble_voice.py): just pad to the film
+     length, one safety limiter at 0.98, no loudnorm, no compressor,
+     no ducking.
   3. Mux + measure (loudness / true peak) and report.
-No bottom captions — all text is kinetic motion text inside the
-composition (AL's rule, v5+).
 """
 import argparse
 import json
@@ -58,11 +55,8 @@ def read_config():
         cfg[key] = float(m.group(1)) if m else 0
     m = re.search(r"voice:\s*'([^']+)'", src)
     cfg["voice"] = m.group(1) if m else None
-    for key in ["pop"]:
-        m = re.search(rf"{key}AtSec:\s*\[([^\]]+)\]", src, re.S)
-        cfg[key] = [float(x) for x in m.group(1).split(",") if x.strip()] if m else []
     m = re.search(r"durationFrames:\s*(\d+)", src)
-    cfg["frames"] = int(m.group(1)) if m else 510
+    cfg["frames"] = int(m.group(1)) if m else 615
     return cfg
 
 
@@ -79,7 +73,7 @@ def main():
 
     cfg = read_config()
     dur = cfg["frames"] / 30.0
-    out = args.out or os.path.join(D, "out", "promo-17s-vertical.mp4")
+    out = args.out or os.path.join(D, "out", "promo-20s-vertical.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     silent = os.path.join(D, "out", "video-silent.mp4")
 
@@ -107,10 +101,9 @@ def main():
         return
 
     # --- 2. audio ------------------------------------------------------
-    # V15: voice + 2 SFX pops only. Voice is already I=-16 (assembly
-    # step); the SFX are punctuation, not a bed. No loudnorm, no
-    # compressor, no ducking on the final mix. One safety limiter
-    # (0.98) only.
+    # V16: voice ONLY. No SFX, no music. The voice is already
+    # loudnormed to I=-16 at assembly; just pad to the film length
+    # and run one safety limiter (0.98).
     assets = os.path.join(D, "assets")
     voice = os.path.join(assets, cfg["voice"]) if cfg["voice"] else None
     if not voice or not os.path.exists(voice):
@@ -118,43 +111,14 @@ def main():
         run(["cp", silent, out])
         return
 
-    # (kind, file, gain) — gains modest: the SFX sit under the voice.
-    sfx_files = {
-        "pop": (os.path.join(assets, "sfx-pop.wav"), 0.7),  # V15: 0.7, not 0.85 — first mix measured TP +0.23 dBTP
-    }
-    inputs = ["-i", voice]
-    idx = {"voice": 0}
-    for i, (k, (f, _g)) in enumerate(sfx_files.items(), start=1):
-        if not os.path.exists(f):
-            print(f"missing SFX file, slots skipped: {f}")
-            continue
-        inputs += ["-i", f]
-        idx[k] = i
-
-    parts, labels = [], []
-    # voice first, at its configured offset (0 in V15)
     off = int(cfg["voiceOffsetSec"] * 1000)
-    parts.append(f"[0:a]adelay={off}|{off},apad=whole_dur={dur}[v]")
-    labels.append("[v]")
-    n = 0
-    for kind, (f, gain) in sfx_files.items():
-        if kind not in idx:
-            continue
-        for t in cfg.get(kind, []):
-            ms = int(t * 1000)
-            parts.append(
-                f"[{idx[kind]}:a]afade=t=in:st=0:d=0.004,"
-                f"adelay={ms}|{ms},volume={gain},apad=whole_dur={dur}[s{n}]")
-            labels.append(f"[s{n}]")
-            n += 1
-    mix = "".join(labels) + f"amix=inputs={len(labels)}:normalize=0,"
-    mix += "alimiter=limit=0.98,aresample=48000[a]"
-    fc = ";".join(parts) + ";" + mix
+    fc = (f"[0:a]adelay={off}|{off},apad=whole_dur={dur},"
+          "alimiter=limit=0.98,aresample=48000[a]")
     mixed = os.path.join(D, "out", "audio-mixed.m4a")
-    run(["ffmpeg", "-y"] + inputs + [
-        "-filter_complex", fc, "-map", "[a]", "-c:a", "aac", "-b:a", "192k",
-        "-t", str(dur), mixed], cwd=D)
-    print("mixed audio:", mixed, f"({n} SFX placements)")
+    run(["ffmpeg", "-y", "-i", voice,
+         "-filter_complex", fc, "-map", "[a]", "-c:a", "aac", "-b:a", "192k",
+         "-t", str(dur), mixed], cwd=D)
+    print("mixed audio (voice only, 0 SFX):", mixed)
 
     # --- 3. mux + measure ---------------------------------------------
     run(["ffmpeg", "-y", "-i", silent, "-i", mixed,
