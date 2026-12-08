@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Render the V16 promo (20.5 s, 1080x1920, 30 fps) — built FROM the
-52-video study (reference-study.md, patterns 1-64).
+"""Render the V17 promo (17.0 s, 1080x1920, 30 fps) — EXACT STRUCTURAL
+COPY of the Budgeting App Demo Ad (reference-beatmap.md), rebuilt with
+our product and brand.
 
-  python3 build.py                  # full 20.5s video + audio
+  python3 build.py                  # full 17s video + audio
   python3 build.py --silent         # video only, no audio mix
   python3 build.py --frames 0-299   # test render (first 10s), silent unless --with-audio
   python3 build.py --out my-video.mp4
@@ -11,12 +12,11 @@ Pipeline:
   1. Remotion render (silent) with the stock chrome-headless-shell.
      Local VM: --concurrency=1 (2 crashed the browser). GitHub runner:
      concurrency 2 is fine (4 CPU / 15 GB).
-  2. ffmpeg audio — VOICE ONLY (V16: NO SFX at all — pattern 7,
-     references have no isolated pops; rhythm comes from the voice
-     cadence; no music — halal). The voice is already loudnormed to
-     I=-16 at assembly (assemble_voice.py): just pad to the film
-     length, one safety limiter at 0.98, no loudnorm, no compressor,
-     no ducking.
+  2. ffmpeg audio — VOICE ONLY (V17: NO SFX at all; no music — halal.
+     The reference HAS a music bed; we do not copy it). The voice is
+     already loudnormed to I=-16 at assembly (assemble_voice.py):
+     just pad to the film length, one safety limiter at 0.98, no
+     loudnorm, no compressor, no ducking.
   3. Mux + measure (loudness / true peak) and report.
 """
 import argparse
@@ -56,7 +56,7 @@ def read_config():
     m = re.search(r"voice:\s*'([^']+)'", src)
     cfg["voice"] = m.group(1) if m else None
     m = re.search(r"durationFrames:\s*(\d+)", src)
-    cfg["frames"] = int(m.group(1)) if m else 615
+    cfg["frames"] = int(m.group(1)) if m else 510
     return cfg
 
 

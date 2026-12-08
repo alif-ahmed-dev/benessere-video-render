@@ -1,218 +1,211 @@
 // =====================================================================
-// V16 — FROM THE 52-VIDEO STUDY (2026-12-08). AL's order: learn from
-// others' videos first, then make the video. The learning is done —
-// this film applies the measured patterns (reference-study.md,
-// patterns 1-64). AL warned: no more wrong videos.
+// V17 — EXACT STRUCTURAL COPY of the Budgeting App Demo Ad
+// (https://www.youtube.com/watch?v=LYg6PAtHpx0, 17 s, VO, 36 words),
+// rebuilt with OUR product and brand. AL ordered it (2026-12-08
+// 11:09 +06) after rejecting V16: the voice was choppy and the film
+// felt laggy. Root cause was measured, not guessed: the choppiness
+// was IN the V16 voice file (9 stitched clips, 0.25-1.53 s gaps).
+// V17's voice is ONE continuous Rumi pass (speed 120) whose natural
+// silences were LENGTHENED to the reference's measured pauses —
+// no sentence files, no stitching (assemble_voice.py).
 //
-// - VOICE IS THE MASTER CLOCK (V15 lesson kept): the voice is 9 Rumi
-//   clips (ONE speed, 120) joined with EXPLICIT varied silences
-//   (assemble_voice.py) — a single pass cannot vary pauses (V15
-//   proved Rumi normalises every break to ~0.4-0.5 s). Word times
-//   below are MEASURED on the assembled track (qa/words.json +
-//   clip-level times + assembly offsets); visuals are built FROM
-//   them. Spoken-word articulation 159 wpm (in the 140-160 band);
-//   pauses 0.40-1.50 s, varied (longest before the CTA).
-// - THREE-LAYER vertical layout (pattern 58): headline top / product
-//   centre / karaoke caption bottom. EVERY spoken sentence is also
-//   on screen as text (patterns 5/19/22/59) — the caption is the
-//   sync device; the headline is the punch (2-5 words).
-// - HOOK (pattern 64): a QUESTION in the first 3 s — "Who paid?"
-//   slams in as kinetic type at f86/f94, over the DM card that
-//   slides in with typing dots (motion, not V15's static card).
-// - PRODUCT MOVES WITH THE WORDS (pattern 6): counters climb ON the
-//   number words; dashboard rows fill one by one; the collected row
-//   counts up with its line+dot (FaceRow countTo).
-// - NO SFX AT ALL (pattern 7: references have no isolated pops;
-//   rhythm comes from the voice cadence). No music (halal).
-// - END CARD 3.83 s (pattern 41/6): leaf logo + "$24 once" ONLY.
-//   The CTA "Link in bio." is SPOKEN OVER the card (f545-575),
-//   not shown as a third element. Card lands at f500, at the start
-//   of the 1.5 s pause before the CTA.
-// - STRUCTURE (pattern 9): problem in the viewer's words (f0-130)
-//   -> product as PROOF (f130-455) -> price/CTA last (f455-615).
-//   Max 3 numbers narrated ($1,350 / $2,015 / $24).
-// - Film = voice (19.21 s) + 1.29 s tail = 20.50 s (615f).
+// The reference was analysed fresh (reference-beatmap.md): 1280x720,
+// 30 fps, 16.99 s, Whisper word timings (qa/ref-words.json), 1 fps
+// frames + half-second transition frames in ref/. Every beat below
+// maps 1:1 onto the reference's beats.
+//
+// - VOICE IS THE MASTER CLOCK (V15 lesson kept): word times below
+//   are MEASURED on the assembled track (qa/words-final.json).
+//   Articulation 10.44 s for 39 words (224 wpm — the reference is
+//   203 wpm; 39 words vs 36 costs ~10%). Pauses copied EXACTLY from
+//   the reference: 0.58 / 0.86 / 1.04 / 0.50 / 0.78 / 0.42 / 0.68 s
+//   (longest before beat 4, the product-intro turn — NOT before the
+//   CTA, as the reference measures it).
+// - REFERENCE GRAMMAR, not V16's: NO separate karaoke caption — the
+//   kinetic headline IS the full sentence (words arrive on voice
+//   times). NO hard cuts — one continuous shot: the green field and
+//   the swoosh never cut (Main.tsx renders them globally); only the
+//   type and the product slide. Key words in ALL CAPS (TRACKED,
+//   AUTOMATICALLY, PAID) exactly like the reference.
+// - BRAND ADAPTATION (structure unchanged): the reference's flat
+//   green field #4EA860 becomes OUR green #256B42; phone/card
+//   surfaces are cream #FDFBF6; Montserrat; leaf logo.
+// - NO music (halal — the reference HAS a bed, RMS -18 dB in the
+//   gaps; we do not copy it). NO SFX. Voice only.
+// - END CARD (f437-510, 2.43 s): leaf logo + "$24 once" ONLY, ghost
+//   "Rent Tracker" behind. "Twenty-four dollars. Once." is SPOKEN
+//   OVER the card (f437-473), like the reference speaks "Budget."
+//   over its logo card. Then a 0.91 s silent hold (film 17.00 s).
+// - STRUCTURE (reference): hook problem (f0-118) -> product reveal
+//   (f118-170) -> product as PROOF (f170-437) -> price/CTA last
+//   (f437-510). Visual numbers only ($1,350 collected of $2,000 due,
+//   $650 overdue); the only SPOKEN number is $24.
+// - Film = voice (16.09 s) + 0.91 s tail = 17.00 s (510f).
 // Pure motion only. Faceless, halal, brand green #256B42 on cream.
 // =====================================================================
 
-export const DURATION_FRAMES = 615; // 20.50 s @ 30 fps
+export const DURATION_FRAMES = 510; // 17.00 s @ 30 fps
 
-// Sentences — word times MEASURED (qa/words.json + clip-level times
-// + assembly offsets). start/end are film frames; a sentence's visual
-// runs from its start to the NEXT sentence's start (the pause belongs
-// to the sentence just spoken, so its visual holds through the pause).
-// headline: kinetic words (absolute film frames) — the punch phrase.
-// caption: karaoke tokens (absolute film frames) — the full sentence
-// as Whisper hears it (numbers as figures, exactly like the
-// references' price tags).
+// Sentences — word times MEASURED (qa/words-final.json). start/end are
+// film frames; a sentence's visual runs from its start to the NEXT
+// sentence's start (the pause belongs to the sentence just spoken).
+// words: kinetic headline tokens — the FULL sentence, word by word,
+// arriving ON their word (absolute film frames). `line` groups words
+// into visual lines (vertical layout); `caps` renders ALL CAPS like
+// the reference's emphasised words.
 export type Sentence = {
 	id: string;
 	type:
 		| 'hook'
 		| 'question'
-		| 'overdue'
+		| 'reveal'
 		| 'sheet'
-		| 'tenants'
-		| 'profit'
-		| 'price'
-		| 'once'
+		| 'rest'
+		| 'payments'
+		| 'know'
 		| 'endcard';
 	text: string;
 	from: number; // film frame the sentence (and its visual) starts
 	frames: number; // how long the visual holds (to next sentence)
 	voiceStart: number; // seconds, first word onset
 	voiceEnd: number; // seconds, last word end
-	headline: {t: string; at: number}[];
-	caption: {t: string; at: number}[];
+	words: {t: string; at: number; line: number; caps?: boolean}[];
+	ghost?: string; // giant translucent background glyph
 };
 
 export const SENTENCES: Sentence[] = [
 	{
 		id: 's1',
 		type: 'hook',
-		text: "Rent's late again.",
+		text: "Rent's late again,",
 		from: 0,
-		frames: 57,
+		frames: 40,
 		voiceStart: 0.0,
-		voiceEnd: 1.5,
-		headline: [
-			{t: "Rent's", at: 0},
-			{t: 'late', at: 17},
-			{t: 'again.', at: 25},
+		voiceEnd: 0.76,
+		words: [
+			{t: "Rent's", at: 0, line: 0},
+			{t: 'late', at: 13, line: 0},
+			{t: 'again,', at: 14, line: 0},
 		],
-		caption: [
-			{t: "Rent's", at: 0},
-			{t: 'late', at: 17},
-			{t: 'again.', at: 25},
-		],
+		ghost: '$1,350',
 	},
 	{
 		id: 's2',
 		type: 'question',
-		text: "You don't know who paid.",
-		from: 57,
-		frames: 73,
-		voiceStart: 1.9,
-		voiceEnd: 3.42,
-		headline: [
-			{t: 'Who', at: 86},
-			{t: 'paid?', at: 94},
+		text: "so who paid, and who didn't?",
+		from: 40,
+		frames: 78,
+		voiceStart: 1.34,
+		voiceEnd: 3.06,
+		words: [
+			{t: 'so', at: 40, line: 0},
+			{t: 'who', at: 43, line: 0},
+			{t: 'paid,', at: 53, line: 0},
+			{t: 'and', at: 61, line: 1},
+			{t: 'who', at: 73, line: 1},
+			{t: "didn't?", at: 81, line: 1},
 		],
-		caption: [
-			{t: 'You', at: 57},
-			{t: "don't", at: 67},
-			{t: 'know', at: 80},
-			{t: 'who', at: 86},
-			{t: 'paid.', at: 94},
-		],
+		ghost: '?',
 	},
 	{
 		id: 's3',
-		type: 'overdue',
-		text: 'One thousand, three hundred and fifty dollars overdue.',
-		from: 130,
-		frames: 118,
-		voiceStart: 4.32,
-		voiceEnd: 7.28,
-		headline: [{t: 'OVERDUE', at: 182}],
-		caption: [
-			{t: '$1,350', at: 130},
-			{t: 'overdue.', at: 182},
+		type: 'reveal',
+		text: 'Meet Rent Tracker.',
+		from: 118,
+		frames: 52,
+		voiceStart: 3.92,
+		voiceEnd: 4.64,
+		words: [
+			{t: 'Meet', at: 118, line: 0},
+			{t: 'Rent', at: 121, line: 0},
+			{t: 'Tracker.', at: 129, line: 0},
 		],
 	},
 	{
 		id: 's4',
 		type: 'sheet',
-		text: 'One sheet.',
-		from: 248,
-		frames: 37,
-		voiceStart: 8.28,
-		voiceEnd: 9.1,
-		headline: [
-			{t: 'One', at: 248},
-			{t: 'sheet.', at: 259},
-		],
-		caption: [
-			{t: 'One', at: 248},
-			{t: 'sheet.', at: 259},
+		text: 'Just open one sheet.',
+		from: 170,
+		frames: 47,
+		voiceStart: 5.68,
+		voiceEnd: 6.72,
+		words: [
+			{t: 'Just', at: 170, line: 0},
+			{t: 'open', at: 175, line: 0},
+			{t: 'one', at: 184, line: 1},
+			{t: 'sheet.', at: 193, line: 1},
 		],
 	},
 	{
 		id: 's5',
-		type: 'tenants',
-		text: 'Every tenant, every month.',
-		from: 285,
-		frames: 80,
-		voiceStart: 9.5,
-		voiceEnd: 11.26,
-		headline: [
-			{t: 'Every', at: 285},
-			{t: 'tenant,', at: 295},
-			{t: 'every', at: 320},
-			{t: 'month.', at: 327},
-		],
-		caption: [
-			{t: 'Every', at: 285},
-			{t: 'tenant,', at: 295},
-			{t: 'every', at: 320},
-			{t: 'month.', at: 327},
+		type: 'rest',
+		text: 'It does the rest.',
+		from: 217,
+		frames: 43,
+		voiceStart: 7.22,
+		voiceEnd: 7.9,
+		words: [
+			{t: 'IT', at: 217, line: 0, caps: true},
+			{t: 'DOES', at: 219, line: 0, caps: true},
+			{t: 'the', at: 223, line: 1},
+			{t: 'rest.', at: 228, line: 1},
 		],
 	},
 	{
 		id: 's6',
-		type: 'profit',
-		text: 'Two thousand and fifteen dollars profit.',
-		from: 365,
-		frames: 90,
-		voiceStart: 12.16,
-		voiceEnd: 14.36,
-		headline: [{t: 'PROFIT', at: 409}],
-		caption: [
-			{t: '$2,015', at: 365},
-			{t: 'profit.', at: 409},
+		type: 'payments',
+		text: 'Every payment gets tracked and sorted automatically.',
+		from: 260,
+		frames: 91,
+		voiceStart: 8.68,
+		voiceEnd: 11.28,
+		words: [
+			{t: 'Every', at: 260, line: 0},
+			{t: 'payment', at: 270, line: 0},
+			{t: 'gets', at: 279, line: 0},
+			{t: 'TRACKED', at: 286, line: 0, caps: true},
+			{t: 'and', at: 299, line: 1},
+			{t: 'sorted', at: 306, line: 1},
+			{t: 'AUTOMATICALLY', at: 316, line: 1, caps: true},
 		],
 	},
 	{
 		id: 's7',
-		type: 'price',
-		text: 'Twenty-four dollars.',
-		from: 455,
-		frames: 35,
-		voiceStart: 15.16,
-		voiceEnd: 15.92,
-		headline: [{t: '$24', at: 455}],
-		caption: [{t: '$24.', at: 455}],
+		type: 'know',
+		text: "So you always know who paid and what's left.",
+		from: 351,
+		frames: 86,
+		voiceStart: 11.7,
+		voiceEnd: 13.9,
+		words: [
+			{t: 'So', at: 351, line: 0},
+			{t: 'you', at: 353, line: 0},
+			{t: 'always', at: 356, line: 0},
+			{t: 'know', at: 369, line: 0},
+			{t: 'who', at: 376, line: 1},
+			{t: 'PAID', at: 385, line: 1, caps: true},
+			{t: 'and', at: 392, line: 1},
+			{t: "what's", at: 401, line: 1},
+			{t: 'left.', at: 412, line: 1},
+		],
 	},
 	{
 		id: 's8',
-		type: 'once',
-		text: 'Once.',
-		from: 490,
-		frames: 10,
-		voiceStart: 16.32,
-		voiceEnd: 16.68,
-		headline: [{t: 'Once.', at: 490}],
-		caption: [{t: 'Once.', at: 490}],
-	},
-	{
-		id: 's9',
 		type: 'endcard',
-		text: 'Link in bio.',
-		from: 500,
-		frames: 115,
-		voiceStart: 18.18,
-		voiceEnd: 19.16,
-		headline: [],
-		caption: [], // NO caption on the end card: logo + "$24 once" only.
+		text: 'Twenty-four dollars. Once.',
+		from: 437,
+		frames: 73,
+		voiceStart: 14.58,
+		voiceEnd: 15.75,
+		words: [], // NO type on the end card: leaf logo + "$24 once" only.
+		ghost: 'Rent Tracker',
 	},
 ];
 
-// Counter climbs (absolute film frames): the number climbs DURING its
-// spoken words and lands when the next word starts.
-export const COUNTERS = {
-	overdue: {to: 1350, at: 130, frames: 52}, // lands f182, on "overdue"
-	profit: {to: 2015, at: 365, frames: 44}, // lands f409, on "profit"
-};
+// Rent ring climb (absolute film frames): $0 -> $1,350 DURING beat 4,
+// landing just after "sheet." (f193) so the "/ $2,000" label can
+// appear with the completed ring as beat 5 starts.
+export const RING = {to: 1350, of: 2000, at: 170, frames: 40};
 
 export const CONFIG = {
 	product: 'Small Landlord Rental Tracker',
@@ -225,8 +218,8 @@ export const CONFIG = {
 		voiceOffsetSec: 0,
 		musicStartSec: 0,
 		musicVolume: 0,
-		// V16: NO SFX AT ALL (pattern 7 — references have no isolated
-		// pops; rhythm comes from the voice cadence). Voice only.
+		// V17: voice ONLY. No SFX, no music (halal). The reference has
+		// a music bed; we do not copy it.
 		whooshAtSec: [],
 		popAtSec: [],
 		pingAtSec: [],

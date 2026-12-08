@@ -1,4 +1,9 @@
-// Main composition — V16: built FROM the 52-video study.
+// Main composition — V17: EXACT STRUCTURAL COPY of the Budgeting
+// App Demo Ad (reference-beatmap.md).
+//
+// One continuous shot, like the reference: the green field and the
+// swoosh are rendered GLOBALLY (outside every Sequence), so they can
+// never cut — only the type and the product slide between beats.
 // Sequences are laid out from CONFIG.SENTENCES only: one visual per
 // sentence, the visual changes ONLY when the sentence changes.
 // A new video = edit config.ts. No code changes here.
@@ -6,32 +11,34 @@ import React from 'react';
 import {Sequence} from 'remotion';
 import {SENTENCES} from './config';
 import {
+	GreenField,
 	S1Hook,
 	S2Question,
-	S3Overdue,
+	S3Reveal,
 	S4Sheet,
-	S5Tenants,
-	S6Profit,
-	S7Price,
-	S8Once,
-	S9EndCard,
+	S5Rest,
+	S6Payments,
+	S7Know,
+	S8EndCard,
+	Swoosh,
 } from './scenes/SentenceScenes';
 
 const SCENES = {
 	hook: S1Hook,
 	question: S2Question,
-	overdue: S3Overdue,
+	reveal: S3Reveal,
 	sheet: S4Sheet,
-	tenants: S5Tenants,
-	profit: S6Profit,
-	price: S7Price,
-	once: S8Once,
-	endcard: S9EndCard,
+	rest: S5Rest,
+	payments: S6Payments,
+	know: S7Know,
+	endcard: S8EndCard,
 } as const;
 
 export const Main: React.FC = () => {
 	return (
 		<>
+			<GreenField />
+			<Swoosh />
 			{SENTENCES.map((s) => {
 				const Scene = SCENES[s.type];
 				return (
