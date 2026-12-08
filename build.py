@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Render the V17 promo (17.0 s, 1080x1920, 30 fps) — EXACT STRUCTURAL
-COPY of the Budgeting App Demo Ad (reference-beatmap.md), rebuilt with
-our product and brand.
+"""Render the V18 promo (17.0 s, 1080x1920, 30 fps) — TRUE EXACT COPY
+of the Budgeting App Demo Ad's STYLING (style-spec.md), restyle of V17.
+Same voice/script/timings as V17; only styling/design/motion changed.
 
   python3 build.py                  # full 17s video + audio
   python3 build.py --silent         # video only, no audio mix

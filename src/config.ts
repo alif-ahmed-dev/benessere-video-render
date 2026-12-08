@@ -1,47 +1,26 @@
 // =====================================================================
-// V17 — EXACT STRUCTURAL COPY of the Budgeting App Demo Ad
-// (https://www.youtube.com/watch?v=LYg6PAtHpx0, 17 s, VO, 36 words),
-// rebuilt with OUR product and brand. AL ordered it (2026-12-08
-// 11:09 +06) after rejecting V16: the voice was choppy and the film
-// felt laggy. Root cause was measured, not guessed: the choppiness
-// was IN the V16 voice file (9 stitched clips, 0.25-1.53 s gaps).
-// V17's voice is ONE continuous Rumi pass (speed 120) whose natural
-// silences were LENGTHENED to the reference's measured pauses —
-// no sentence files, no stitching (assemble_voice.py).
+// V18 — TRUE EXACT COPY of the Budgeting App Demo Ad's STYLING
+// (https://www.youtube.com/watch?v=LYg6PAtHpx0, 17 s). AL's verdict on
+// V17 (2026-12-08 13:05 +06): "a bit nicer, but NOT an exact copy —
+// the styling, design elements and editing don't match." Measured
+// V17 failures (see style-spec.md): dark field #256B42 vs ref
+// #4EA860; ExtraBold 110-130 px type vs ref ~55-95 px at weight
+// ~600-700; 440 px logo tile vs ref ~150 px icon + 80 px wordmark on
+// ONE line; ghost white 0.08 on dark vs ref tone-on-tone ~4%
+// lighter; empty cream card vs ref's dense phone cropped by the
+// frame; swoosh off-frame (r=1050 circle bug) vs ref's visible arc
+// every second; beige row-cards vs ref's white rows with pastel
+// icon tiles, chips, red amounts.
 //
-// The reference was analysed fresh (reference-beatmap.md): 1280x720,
-// 30 fps, 16.99 s, Whisper word timings (qa/ref-words.json), 1 fps
-// frames + half-second transition frames in ref/. Every beat below
-// maps 1:1 onto the reference's beats.
+// V18 is a RESTYLE of V17, not a rebuild: same voice (one continuous
+// Rumi pass, md5 7596b6ca64122fcdbd5b68a639290c38), same script, same
+// beat timings, same 510 f / 17.00 s. ONLY the styling/design/motion
+// changes, to match the reference frame by frame (style-spec.md).
 //
-// - VOICE IS THE MASTER CLOCK (V15 lesson kept): word times below
-//   are MEASURED on the assembled track (qa/words-final.json).
-//   Articulation 10.44 s for 39 words (224 wpm — the reference is
-//   203 wpm; 39 words vs 36 costs ~10%). Pauses copied EXACTLY from
-//   the reference: 0.58 / 0.86 / 1.04 / 0.50 / 0.78 / 0.42 / 0.68 s
-//   (longest before beat 4, the product-intro turn — NOT before the
-//   CTA, as the reference measures it).
-// - REFERENCE GRAMMAR, not V16's: NO separate karaoke caption — the
-//   kinetic headline IS the full sentence (words arrive on voice
-//   times). NO hard cuts — one continuous shot: the green field and
-//   the swoosh never cut (Main.tsx renders them globally); only the
-//   type and the product slide. Key words in ALL CAPS (TRACKED,
-//   AUTOMATICALLY, PAID) exactly like the reference.
-// - BRAND ADAPTATION (structure unchanged): the reference's flat
-//   green field #4EA860 becomes OUR green #256B42; phone/card
-//   surfaces are cream #FDFBF6; Montserrat; leaf logo.
-// - NO music (halal — the reference HAS a bed, RMS -18 dB in the
-//   gaps; we do not copy it). NO SFX. Voice only.
-// - END CARD (f437-510, 2.43 s): leaf logo + "$24 once" ONLY, ghost
-//   "Rent Tracker" behind. "Twenty-four dollars. Once." is SPOKEN
-//   OVER the card (f437-473), like the reference speaks "Budget."
-//   over its logo card. Then a 0.91 s silent hold (film 17.00 s).
-// - STRUCTURE (reference): hook problem (f0-118) -> product reveal
-//   (f118-170) -> product as PROOF (f170-437) -> price/CTA last
-//   (f437-510). Visual numbers only ($1,350 collected of $2,000 due,
-//   $650 overdue); the only SPOKEN number is $24.
-// - Film = voice (16.09 s) + 0.91 s tail = 17.00 s (510f).
-// Pure motion only. Faceless, halal, brand green #256B42 on cream.
+// KEY RULE: the palette lives HERE and in SentenceScenes.tsx as local
+// constants — theme.ts is NOT pushed to the repo (only build.py,
+// Main.tsx, config.ts, SentenceScenes.tsx are), so nothing in the
+// pushed files may depend on theme.ts values.
 // =====================================================================
 
 export const DURATION_FRAMES = 510; // 17.00 s @ 30 fps
@@ -206,6 +185,29 @@ export const SENTENCES: Sentence[] = [
 // landing just after "sheet." (f193) so the "/ $2,000" label can
 // appear with the completed ring as beat 5 starts.
 export const RING = {to: 1350, of: 2000, at: 170, frames: 40};
+
+// Swoosh keyframes (absolute film frames) — the reference's thin white
+// arc, a different spot every second (measured from ref/frame_*.png,
+// style-spec.md §4). {f, x, y, rot (deg), op}. Linear interpolation
+// between keys; op fades over ~8 f at the boundaries.
+export const SWOOSH_KEYS = [
+	{f: 0, x: 950, y: 1490, rot: -15, op: 0.9},
+	{f: 30, x: 990, y: 1650, rot: -10, op: 0.9},
+	{f: 60, x: 1150, y: 1750, rot: 0, op: 0},
+	{f: 120, x: 1150, y: 1750, rot: 0, op: 0},
+	{f: 150, x: 540, y: 560, rot: 0, op: 0.9},
+	{f: 180, x: 1000, y: 1600, rot: -20, op: 0.9},
+	{f: 210, x: 280, y: 1550, rot: -25, op: 0.9},
+	{f: 240, x: 80, y: 1010, rot: -55, op: 0.9},
+	{f: 270, x: 930, y: 1390, rot: -15, op: 0.9},
+	{f: 300, x: 280, y: 1230, rot: -30, op: 0.9},
+	{f: 330, x: 790, y: 530, rot: 0, op: 0.9},
+	{f: 360, x: 1000, y: 560, rot: 0, op: 0.9},
+	{f: 390, x: 1150, y: 800, rot: 0, op: 0},
+	{f: 420, x: 870, y: 930, rot: -40, op: 0.9},
+	{f: 450, x: 1150, y: 1000, rot: 0, op: 0},
+	{f: 510, x: 1150, y: 1000, rot: 0, op: 0},
+];
 
 export const CONFIG = {
 	product: 'Small Landlord Rental Tracker',

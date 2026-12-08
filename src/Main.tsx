@@ -1,5 +1,6 @@
-// Main composition — V17: EXACT STRUCTURAL COPY of the Budgeting
-// App Demo Ad (reference-beatmap.md).
+// Main composition — V18: TRUE EXACT COPY of the Budgeting App Demo
+// Ad's STYLING (style-spec.md). Restyle of V17 — same structure,
+// same voice/script/timings; only styling/design/motion changed.
 //
 // One continuous shot, like the reference: the green field and the
 // swoosh are rendered GLOBALLY (outside every Sequence), so they can
