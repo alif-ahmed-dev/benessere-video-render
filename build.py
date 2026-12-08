@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Render the V18 promo (17.0 s, 1080x1920, 30 fps) — TRUE EXACT COPY
-of the Budgeting App Demo Ad's STYLING (style-spec.md), restyle of V17.
-Same voice/script/timings as V17; only styling/design/motion changed.
+"""Render the V19 promo (17.0 s, 1080x1920, 30 fps) — EXACT-COPY
+REBUILD from MEASURED data (v19/motion/handoff-spec.md): three hard
+cuts, measured type sizes per beat, measured rise/scroll curves,
+Kokoro am_michael voice (v19/assets/voice.mp3, 17.04 s).
 
   python3 build.py                  # full 17s video + audio
   python3 build.py --silent         # video only, no audio mix
@@ -12,7 +13,7 @@ Pipeline:
   1. Remotion render (silent) with the stock chrome-headless-shell.
      Local VM: --concurrency=1 (2 crashed the browser). GitHub runner:
      concurrency 2 is fine (4 CPU / 15 GB).
-  2. ffmpeg audio — VOICE ONLY (V17: NO SFX at all; no music — halal.
+  2. ffmpeg audio — VOICE ONLY (V19: NO SFX at all; no music — halal.
      The reference HAS a music bed; we do not copy it). The voice is
      already loudnormed to I=-16 at assembly (assemble_voice.py):
      just pad to the film length, one safety limiter at 0.98, no
