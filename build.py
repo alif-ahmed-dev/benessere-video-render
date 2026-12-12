@@ -81,6 +81,11 @@ def main():
              "--out", out, "--concurrency", args.concurrency], cwd=D)
         return
 
+    # Voice-v2 prototypes route: --frames proto-voice renders proto-voice/
+    if args.frames == "proto-voice":
+        run([sys.executable, os.path.join(D, "proto-voice", "build_proto_voice.py")], cwd=D)
+        return
+
     cfg = read_config()
     dur = cfg["frames"] / 30.0
     out = args.out or os.path.join(D, "out", "promo-20s-vertical.mp4")

@@ -1,0 +1,216 @@
+{
+ "f1-cleaning": {
+  "slug": "cleaning-business-tracker",
+  "voice": "af_bella",
+  "lang": "en-us",
+  "speed": 1.38,
+  "format": "before/after narration",
+  "words": 40,
+  "voice_dur": 12.29,
+  "wpm": 195,
+  "starts": [
+   0.0,
+   2.765,
+   3.994,
+   7.066,
+   9.523
+  ],
+  "displays": [
+   "Before: three houses today \u2014 who paid?",
+   "Sticky notes. Texts. Guesswork.",
+   "After: every visit, invoice, payment \u2014 one page.",
+   "Even the $540 still unpaid.",
+   "Cleaning Business Tracker \u2014 $24 once. Link in bio."
+  ],
+  "script": "Before: three houses today, and no idea who paid. Sticky notes. Texts. Guesswork. After: every visit, every invoice, every payment, on one page. Even the five hundred forty dollars still unpaid. Cleaning Business Tracker. Twenty-four dollars, once. Link in bio.",
+  "peak": 0.756
+ },
+ "f2-airbnb": {
+  "slug": "airbnb-host-finance-tracker",
+  "voice": "af_sky",
+  "lang": "en-us",
+  "speed": 0.95,
+  "format": "chat-story narration",
+  "words": 43,
+  "voice_dur": 14.87,
+  "wpm": 174,
+  "starts": [
+   0.0,
+   2.075,
+   3.804,
+   7.262,
+   11.411
+  ],
+  "displays": [
+   "Ping! \u201cDid my payment go through?\u201d",
+   "Ping! \u201cCleaning fee looks different?\u201d",
+   "Calendar full\u2026 where did the money go?",
+   "Every booking, fee, cleaning cost \u2014 one tracker.",
+   "Airbnb Host Finance Tracker \u2014 $24 once. Link in bio."
+  ],
+  "script": "Ping! Did my payment go through? Ping! Cleaning fee looks different? Your calendar is full... but where did the money go? Now every booking, every fee, every cleaning cost sits in one tracker. Airbnb Host Finance Tracker. Twenty-four dollars, once. Link in bio.",
+  "peak": 0.508
+ },
+ "f3-food-truck": {
+  "slug": "food-truck-finance-tracker",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "speed": 1.38,
+  "format": "receipt read-out",
+  "words": 40,
+  "voice_dur": 13.99,
+  "wpm": 171,
+  "starts": [
+   0.0,
+   0.7,
+   3.499,
+   5.948,
+   8.047,
+   10.496
+  ],
+  "displays": [
+   "Receipt time!",
+   "Chips & Salsa \u2026 $4,492",
+   "Agua Fresca \u2026 $4,417",
+   "Food cost \u2026 28.5%",
+   "Net profit \u2026 $11,418",
+   "Food Truck Finance Tracker \u2014 $24 once. Link in bio."
+  ],
+  "script": "Receipt time! Chips and salsa: four thousand, four hundred ninety-two. Agua fresca: four thousand, four hundred seventeen. Food cost: twenty-eight point five percent. Net profit? Eleven thousand, four hundred eighteen. Food Truck Finance Tracker. Twenty-four dollars, once. Link in bio.",
+  "peak": 0.687
+ },
+ "f4-landlord": {
+  "slug": "small-landlord-rental-tracker",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.15,
+  "format": "guided tour",
+  "words": 40,
+  "voice_dur": 15.19,
+  "wpm": 158,
+  "starts": [
+   0.0,
+   1.519,
+   4.177,
+   7.215,
+   11.392
+  ],
+  "displays": [
+   "Look at this column.",
+   "Maple St \u2014 paid, $2,400.",
+   "Oak Ave \u2014 $1,350 overdue.",
+   "Rent due Friday. Now you know who owes you.",
+   "Small Landlord Rental Tracker \u2014 $24 once. Link in bio."
+  ],
+  "script": "Look at this column. Maple Street: paid. Two thousand, four hundred. Oak Avenue: one thousand, three hundred fifty. Overdue. Rent due Friday \u2014 and now you know exactly who owes you. Small Landlord Rental Tracker. Twenty-four dollars, once. Link in bio.",
+  "peak": 0.89
+ },
+ "f5-daycare": {
+  "slug": "home-daycare-finance-tracker",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.88,
+  "format": "gentle day-list story",
+  "words": 42,
+  "voice_dur": 16.43,
+  "wpm": 153,
+  "starts": [
+   0.0,
+   1.564,
+   2.347,
+   7.822,
+   12.516
+  ],
+  "displays": [
+   "Monday, one family pays.",
+   "Tuesday, another.",
+   "Ten kids, ten payment days\u2026 a lot to hold.",
+   "Every family, rate, week \u2014 one gentle page.",
+   "Home Daycare Finance Tracker \u2014 $24 once. Link in bio."
+  ],
+  "script": "Monday, one family pays. Tuesday, another. Ten kids, ten different payment days... it's a lot to hold in your head. So keep every family, every rate, every week, on one gentle page. Home Daycare Finance Tracker. Twenty-four dollars, once. Link in bio.",
+  "peak": 0.89
+ },
+ "f6-trainer": {
+  "slug": "personal-trainer-business-tracker",
+  "voice": "am_adam",
+  "lang": "en-us",
+  "speed": 1.25,
+  "format": "coach direct address",
+  "words": 33,
+  "voice_dur": 10.79,
+  "wpm": 184,
+  "starts": [
+   0.0,
+   0.654,
+   2.289,
+   2.942,
+   4.904,
+   7.192
+  ],
+  "displays": [
+   "Three no-shows!",
+   "Five clients. Who owes you?",
+   "Stop guessing.",
+   "January: loss. February: profit.",
+   "Every package. Session. Balance.",
+   "Personal Trainer Business Tracker \u2014 $24 once. Link in bio. Go!"
+  ],
+  "script": "Three no-shows! Five clients. Who owes you? Stop guessing. January was a loss. February? Profit. Track every package. Every session. Every balance. Personal Trainer Business Tracker. Twenty-four dollars, once. Link in bio. Go!",
+  "peak": 0.89
+ },
+ "f7-divorce": {
+  "slug": "divorce-finance-tracker",
+  "voice": "af_sarah",
+  "lang": "en-us",
+  "speed": 1.08,
+  "format": "calm explainer",
+  "words": 39,
+  "voice_dur": 16.09,
+  "wpm": 145,
+  "starts": [
+   0.0,
+   2.062,
+   5.774,
+   9.486,
+   12.373
+  ],
+  "displays": [
+   "What will you actually keep?",
+   "The estate: $438,300.",
+   "Your 55% share: $241,065.",
+   "Every account. Debt. Split. Clear.",
+   "Divorce Finance Tracker \u2014 $24 once. Link in bio."
+  ],
+  "script": "What will you actually keep? The estate: four hundred thirty-eight thousand, three hundred dollars. Your fifty-five percent share: two hundred forty-one thousand, sixty-five. Every account. Every debt. Every split. Clear. Divorce Finance Tracker. Twenty-four dollars, once. Link in bio.",
+  "peak": 0.89
+ },
+ "f8-trucker": {
+  "slug": "owner-operator-trucker-finance-tracker",
+  "voice": "bm_daniel",
+  "lang": "en-gb",
+  "speed": 1.02,
+  "format": "night-log entries",
+  "words": 41,
+  "voice_dur": 16.55,
+  "wpm": 149,
+  "starts": [
+   0.0,
+   0.808,
+   3.634,
+   6.864,
+   10.094,
+   12.517
+  ],
+  "displays": [
+   "Night log.",
+   "Fuel \u2026 \u2212$16,972",
+   "Fixed costs \u2026 \u2212$28,650",
+   "90 loads \u00b7 28,935 miles",
+   "Revenue \u2026 $65,130",
+   "Owner-Operator Trucker Finance Tracker \u2014 $24 once. Link in bio."
+  ],
+  "script": "Night log. Fuel: minus sixteen thousand, nine hundred seventy-two. Fixed costs: minus twenty-eight thousand, six hundred fifty. Ninety loads. Twenty-eight thousand, nine hundred thirty-five miles. Revenue: sixty-five thousand, one hundred thirty. Owner-Operator Trucker Finance Tracker. Twenty-four dollars, once. Link in bio.",
+  "peak": 0.677
+ }
+}
