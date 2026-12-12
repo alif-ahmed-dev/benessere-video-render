@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+import os, sys
+if "proto" in sys.argv:
+    _p=os.path.join(os.path.dirname(os.path.abspath(__file__)),"proto","build_proto.py")
+    exec(compile(open(_p).read(),_p,"exec"),{"__name__":"__main__","__file__":_p})
+    sys.exit(0)
 """Render the V19 promo (17.0 s, 1080x1920, 30 fps) — EXACT-COPY
 REBUILD from MEASURED data (v19/motion/handoff-spec.md): three hard
 cuts, measured type sizes per beat, measured rise/scroll curves,
@@ -71,15 +76,6 @@ def main():
     ap.add_argument("--audio-only", action="store_true",
                     help="skip the Remotion render; re-mix audio onto out/video-silent.mp4")
     args = ap.parse_args()
-
-    # Long-form tutorial route: --frames longform renders longform/ project
-    # (1920x1080 landlord tutorial) instead of the vertical promo.
-    if args.frames == "longform":
-        out = os.path.abspath(args.out or os.path.join(D, "output", "landlord-tutorial.mp4"))
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        run([sys.executable, os.path.join(D, "longform", "build_longform.py"),
-             "--out", out, "--concurrency", args.concurrency], cwd=D)
-        return
 
     cfg = read_config()
     dur = cfg["frames"] / 30.0
