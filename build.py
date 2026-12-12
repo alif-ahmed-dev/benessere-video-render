@@ -86,6 +86,11 @@ def main():
         run([sys.executable, os.path.join(D, "proto-voice", "build_proto_voice.py")], cwd=D)
         return
 
+    # Value-first prototypes route: --frames value-proto renders value-proto/
+    if args.frames == "value-proto":
+        run([sys.executable, os.path.join(D, "value-proto", "build_value_proto.py")], cwd=D)
+        return
+
     cfg = read_config()
     dur = cfg["frames"] / 30.0
     out = args.out or os.path.join(D, "out", "promo-20s-vertical.mp4")

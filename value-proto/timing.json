@@ -1,0 +1,195 @@
+{
+ "v1-landlord": {
+  "id": "v1-landlord",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.15,
+  "words": 79,
+  "voice_dur": 29.98,
+  "wpm": 158,
+  "starts": [
+   0.0,
+   2.657,
+   7.211,
+   10.627,
+   15.182,
+   19.736,
+   23.532,
+   26.568
+  ],
+  "displays": [
+   "3 rent mistakes costing thousands",
+   "Mistake 1 \u2014 partial payments, unwritten",
+   "Weeks later\u2026 gone from memory",
+   "Mistake 2 \u2014 late fees never charged",
+   "Oak Ave \u2014 $1,350 overdue. No fee.",
+   "Mistake 3 \u2014 expenses from the rent account",
+   "Balance looks fine. Profit? Unknown.",
+   "Track it on one page. That's the whole trick."
+  ],
+  "script": "Three rent mistakes quietly cost landlords thousands. Mistake one: partial payments nobody writes down. Some now, rest next week. Weeks later, that balance is simply gone from memory. Mistake two: late fees never charged, because nobody tracked the due date. Oak Avenue: one thousand, three hundred fifty overdue. No fee, no follow-up. Mistake three: expenses paid from the same account as rent. The balance looks fine. Your real profit? Unknown. Track it on one page. That's the whole trick.",
+  "segments": [
+   [
+    "Three rent mistakes quietly cost landlords thousands.",
+    "3 rent mistakes costing thousands"
+   ],
+   [
+    "Mistake one: partial payments nobody writes down. Some now, rest next week.",
+    "Mistake 1 \u2014 partial payments, unwritten"
+   ],
+   [
+    "Weeks later, that balance is simply gone from memory.",
+    "Weeks later\u2026 gone from memory"
+   ],
+   [
+    "Mistake two: late fees never charged, because nobody tracked the due date.",
+    "Mistake 2 \u2014 late fees never charged"
+   ],
+   [
+    "Oak Avenue: one thousand, three hundred fifty overdue. No fee, no follow-up.",
+    "Oak Ave \u2014 $1,350 overdue. No fee."
+   ],
+   [
+    "Mistake three: expenses paid from the same account as rent.",
+    "Mistake 3 \u2014 expenses from the rent account"
+   ],
+   [
+    "The balance looks fine. Your real profit? Unknown.",
+    "Balance looks fine. Profit? Unknown."
+   ],
+   [
+    "Track it on one page. That's the whole trick.",
+    "Track it on one page. That's the whole trick."
+   ]
+  ]
+ },
+ "v2-cleaning": {
+  "id": "v2-cleaning",
+  "voice": "af_bella",
+  "lang": "en-us",
+  "speed": 1.3,
+  "words": 90,
+  "voice_dur": 27.49,
+  "wpm": 196,
+  "starts": [
+   0.0,
+   1.833,
+   4.888,
+   8.553,
+   12.524,
+   15.885,
+   19.55,
+   25.354
+  ],
+  "displays": [
+   "Busy every day. Broke every month.",
+   "House after house. Messages never stop.",
+   "\u201cJust sent it, I think.\u201d",
+   "March: 16 jobs. Money still unclear.",
+   "Busy is easy to feel. Paid is harder to see.",
+   "Every job. Every payment. One page.",
+   "65 jobs \u00b7 $10,460 billed \u00b7 $540 unpaid",
+   "Busy is not the same as paid."
+  ],
+  "script": "Busy every day. Broke every month. She cleans house after house, and the messages never stop. Can you come Thursday? Running late, sorry. Just sent it, I think. By March, sixteen jobs in one month. And still, the money felt unclear. Because busy is easy to feel. Paid is harder to see. Then she lined up every job and every payment on one page. Sixty-five jobs. Ten thousand, four hundred sixty dollars billed. And five hundred forty, still unpaid, hiding in the thread. Busy is not the same as paid.",
+  "segments": [
+   {
+    "speak": "Busy every day. Broke every month.",
+    "display": "Busy every day. Broke every month."
+   },
+   {
+    "speak": "She cleans house after house, and the messages never stop.",
+    "display": "House after house. Messages never stop."
+   },
+   {
+    "speak": "Can you come Thursday? Running late, sorry. Just sent it, I think.",
+    "display": "\u201cJust sent it, I think.\u201d"
+   },
+   {
+    "speak": "By March, sixteen jobs in one month. And still, the money felt unclear.",
+    "display": "March: 16 jobs. Money still unclear."
+   },
+   {
+    "speak": "Because busy is easy to feel. Paid is harder to see.",
+    "display": "Busy is easy to feel. Paid is harder to see."
+   },
+   {
+    "speak": "Then she lined up every job and every payment on one page.",
+    "display": "Every job. Every payment. One page."
+   },
+   {
+    "speak": "Sixty-five jobs. Ten thousand, four hundred sixty dollars billed. And five hundred forty, still unpaid, hiding in the thread.",
+    "display": "65 jobs \u00b7 $10,460 billed \u00b7 $540 unpaid"
+   },
+   {
+    "speak": "Busy is not the same as paid.",
+    "display": "Busy is not the same as paid."
+   }
+  ],
+  "peak": 0.813
+ },
+ "v3-foodtruck": {
+  "id": "v3-foodtruck",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "speed": 1.3,
+  "words": 88,
+  "voice_dur": 29.97,
+  "wpm": 176,
+  "starts": [
+   0.0,
+   3.405,
+   7.492,
+   11.238,
+   16.005,
+   20.092,
+   23.838,
+   27.924
+  ],
+  "displays": [
+   "A full line \u2260 profit",
+   "The line is gross sales",
+   "Gross \u00b7 Jan\u2013Jun: $33,993",
+   "First out: food cost 28.5%",
+   "Then fuel, fees, waste\u2026",
+   "Net left: $11,418 \u00b7 36 days",
+   "Net per day \u2248 $317",
+   "Count the net, not the line."
+  ],
+  "script": "A full line at your food truck doesn't mean profit. That line? That's just gross sales \u2014 every dollar that crossed the window. Say six months brought in thirty-three thousand, nine hundred ninety-three dollars. Sounds huge. But before it's yours, food cost comes out \u2014 twenty-eight point five percent. Then fuel. Fees. Waste. Every quiet cost the line never shows you. What's left? Eleven thousand, four hundred eighteen \u2014 over thirty-six service days. About three hundred seventeen dollars a day \u2014 that's the number that matters. Count the net, not the line.",
+  "segments": [
+   {
+    "speak": "A full line at your food truck doesn't mean profit.",
+    "display": "A full line \u2260 profit"
+   },
+   {
+    "speak": "That line? That's just gross sales \u2014 every dollar that crossed the window.",
+    "display": "The line is gross sales"
+   },
+   {
+    "speak": "Say six months brought in thirty-three thousand, nine hundred ninety-three dollars.",
+    "display": "Gross \u00b7 Jan\u2013Jun: $33,993"
+   },
+   {
+    "speak": "Sounds huge. But before it's yours, food cost comes out \u2014 twenty-eight point five percent.",
+    "display": "First out: food cost 28.5%"
+   },
+   {
+    "speak": "Then fuel. Fees. Waste. Every quiet cost the line never shows you.",
+    "display": "Then fuel, fees, waste\u2026"
+   },
+   {
+    "speak": "What's left? Eleven thousand, four hundred eighteen \u2014 over thirty-six service days.",
+    "display": "Net left: $11,418 \u00b7 36 days"
+   },
+   {
+    "speak": "About three hundred seventeen dollars a day \u2014 that's the number that matters.",
+    "display": "Net per day \u2248 $317"
+   },
+   {
+    "speak": "Count the net, not the line.",
+    "display": "Count the net, not the line."
+   }
+  ]
+ }
+}
