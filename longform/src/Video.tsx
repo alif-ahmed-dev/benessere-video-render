@@ -78,10 +78,10 @@ const Sheet: React.FC<{
   p: number;
 }> = ({ lf, focus, mode = "plain", p }) => {
   const cam = {
-    full: { s: 1, x: 0, y: 0 },
+    full: { s: 0.84, x: 0, y: -30 },
     rent: { s: 1.32, x: 0, y: 150 },
-    expenses: { s: 1.3, x: 0, y: -60 },
-    summary: { s: 1.34, x: 0, y: -250 },
+    expenses: { s: 1.22, x: 0, y: -120 },
+    summary: { s: 1.18, x: 0, y: -330 },
   }[focus];
   const zoom = interpolate(p, [0, 0.25], [cam.s * 0.94, cam.s], clamp);
   const drift = 1 + p * 0.02;
@@ -113,7 +113,7 @@ const Sheet: React.FC<{
                     (mode === "partial" && !isOakJun) ? 0.35 : 1;
         const setupFade = mode === "setup" ? Math.max(0.08, 1 - p * 1.6) : 1;
         const bal = due - paid;
-        const partialPaid = mode === "partial" ? Math.round(650 * ease(Math.min(1, Math.max(0, (p - 0.35) / 0.3)))) : paid;
+        const partialPaid = mode === "partial" && p < 0.82 ? Math.round(650 * ease(Math.min(1, Math.max(0, (p - 0.35) / 0.3)))) : paid;
         const shownPaid = isOakJun ? partialPaid : paid;
         const shownBal = due - shownPaid;
         return (
@@ -132,7 +132,9 @@ const Sheet: React.FC<{
             <Cell w={colW[5]} align="right" bg={shownBal > 0 ? "#FEF3C7" : BLUE} bold
               color={shownBal > 0 ? AMBER : DARK}
               ring={(mode === "oak" || mode === "partial") && isOakJun ? AMBER : undefined}>
-              {money(shownBal)}
+              {mode === "partial" && isOakJun && p > 0.3 && p < 0.82
+                ? <span style={{ filter: "blur(7px)" }}>{money(shownBal)}</span>
+                : money(shownBal)}
             </Cell>
           </div>
         );
@@ -309,8 +311,8 @@ function Scene({ beat, lf, p }: { beat: Beat; lf: number; p: number }) {
               boxShadow: "0 40px 90px rgba(20,53,31,.35)", transform: `rotate(-2deg)`,
             }}>
               <div style={{ background: "#fff", borderRadius: 40, height: "100%", overflow: "hidden", padding: "34px 30px" }}>
-                <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 36, color: INK }}>Bank app</div>
-                <div style={{ fontFamily: FONT, fontSize: 27, color: "#7A8A7E", marginBottom: 22 }}>Transactions</div>
+                <div style={{ position: "relative", zIndex: 2, background: "#fff", fontFamily: FONT, fontWeight: 800, fontSize: 36, color: INK }}>Bank app</div>
+                <div style={{ position: "relative", zIndex: 2, background: "#fff", fontFamily: FONT, fontSize: 27, color: "#7A8A7E", paddingBottom: 22 }}>Transactions</div>
                 <div style={{ transform: `translateY(${scroll}px)` }}>
                   {rows.concat(rows).map((r, i) => (
                     <div key={i} style={{
@@ -388,7 +390,7 @@ function Scene({ beat, lf, p }: { beat: Beat; lf: number; p: number }) {
       return (
         <>
           <Sheet lf={lf} p={p} focus="rent" mode="sample" />
-          <div style={{ position: "absolute", left: 100, top: 140, display: "flex", flexDirection: "column", gap: 18 }}>
+          <div style={{ position: "absolute", left: 64, top: 230, display: "flex", flexDirection: "column", gap: 18 }}>
             <Chip lf={lf} at={40} size={36}>Maple St Duplex · 2 units</Chip>
             <Chip lf={lf} at={66} size={36} bg={DARK}>Oak Ave House · 1 unit</Chip>
           </div>
@@ -521,7 +523,7 @@ function Scene({ beat, lf, p }: { beat: Beat; lf: number; p: number }) {
         <>
           <Sheet lf={lf} p={p} focus="summary" />
           {beat.scene === "net" && (
-            <div style={{ position: "absolute", right: 100, top: 150, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
+            <div style={{ position: "absolute", right: 64, top: 150, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
               <Chip lf={lf} at={66} size={44}>Occupancy 91.7%</Chip>
               <Chip lf={lf} at={96} bg={DARK} size={38}>One screen. Whole business.</Chip>
             </div>
@@ -663,7 +665,7 @@ function Scene({ beat, lf, p }: { beat: Beat; lf: number; p: number }) {
       );
     }
     case "closing": {
-      const end = p > 0.62;
+      const end = p > 0.66;
       return (
         <AbsoluteFill style={{
           background: `radial-gradient(1200px 700px at 50% 38%, #2E7D4F, ${DARK})`,
@@ -680,7 +682,7 @@ function Scene({ beat, lf, p }: { beat: Beat; lf: number; p: number }) {
               }}>Start knowing. ✓</div>
             </>
           ) : (
-            <div style={{ textAlign: "center", opacity: interpolate(p, [0.62, 0.72], [0, 1], clamp) }}>
+            <div style={{ textAlign: "center", opacity: interpolate(p, [0.66, 0.76], [0, 1], clamp) }}>
               <Img src={staticFile("logo.png")} style={{ width: 230, height: 230, margin: "0 auto" }} />
               <div style={{ fontFamily: FONT, fontSize: 76, fontWeight: 800, color: "#fff", marginTop: 26 }}>Benessere Official</div>
               <div style={{ fontFamily: FONT, fontSize: 40, fontWeight: 600, color: "#CFE8D6", marginTop: 14 }}>
@@ -741,7 +743,7 @@ export const LandlordTutorial: React.FC = () => {
       {/* brand bug */}
       {!dark && (
         <div style={{
-          position: "absolute", right: 52, top: 44, display: "flex", alignItems: "center", gap: 14,
+          position: "absolute", right: 52, bottom: 118, display: "flex", alignItems: "center", gap: 14,
           opacity: 0.92,
         }}>
           <Img src={staticFile("logo.png")} style={{ width: 58, height: 58 }} />
