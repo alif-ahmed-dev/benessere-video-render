@@ -3,8 +3,7 @@
 mix (halal: voice + SFX only, NO music) + loudnorm -14 LUFS + mux.
 Runs on the GitHub Actions runner (invoked from root build.py --frames longform)
 or locally. Voice wavs + timing.json are pre-generated (gen_voice.py)."""
-import argparse, json, os, subprocess, sys, wave
-import numpy as np
+import argparse, array, json, os, subprocess, sys, wave
 
 D = os.path.dirname(os.path.abspath(__file__))
 SR = 24000
@@ -19,9 +18,9 @@ def read_wav(path):
     with wave.open(path) as w:
         n, ch, sw = w.getnframes(), w.getnchannels(), w.getsampwidth()
         raw = w.readframes(n)
-    a = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    a = array.array("h"); a.frombytes(raw)
     if ch == 2:
-        a = a.reshape(-1, 2).mean(axis=1)
+        a = array.array("h", [(a[i] + a[i + 1]) // 2 for i in range(0, len(a) - 1, 2)])
     return a
 
 def main():
@@ -54,12 +53,12 @@ def main():
          "--concurrency", args.concurrency, "--codec", "h264", "--crf", "18"])
 
     # 2. audio: voice beats at their starts + subtle SFX
-    mix = np.zeros(int(total * SR) + SR, dtype=np.float32)
+    mix = array.array("f", bytes(4 * (int(total * SR) + SR)))
     def place(audio, at, gain=1.0):
         i = int(at * SR)
-        j = min(len(mix), i + len(audio))
-        if j > i:
-            mix[i:j] += audio[:j - i] * gain
+        g = gain / 32768.0
+        for k in range(min(len(audio), len(mix) - i)):
+            mix[i + k] += audio[k] * g
     for b in timing["beats"]:
         place(read_wav(os.path.join(D, "assets", "voice", b["id"] + ".wav")), b["start"])
     sfx = {n: read_wav(os.path.join(D, "assets", "sfx", f"sfx-{n}.wav"))
@@ -83,11 +82,11 @@ def main():
     place(sfx["pop"], at("cta1", 1.6), 0.15)
     place(sfx["thud"], at("cta2", 4.3), 0.28)     # $24 stamp
     place(sfx["ping"], at("cta3", 2.0), 0.14)
-    mix = np.clip(mix, -0.98, 0.98)
     wav_path = os.path.join(D, "out", "audio.wav")
+    pcm = array.array("h", [max(-32112, min(32112, int(v * 32767))) for v in mix])
     with wave.open(wav_path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-        w.writeframes((mix * 32767).astype(np.int16).tobytes())
+        w.writeframes(pcm.tobytes())
 
     # 3. loudnorm + mux
     run(["ffmpeg", "-y", "-i", silent, "-i", wav_path,
