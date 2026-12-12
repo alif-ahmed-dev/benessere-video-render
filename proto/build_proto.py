@@ -53,5 +53,9 @@ subprocess.run(["git","config","user.name","muse-render-bot"],cwd=ROOT)
 subprocess.run(["git","config","user.email","muse-render-bot@users.noreply.github.com"],cwd=ROOT)
 run(["git","add","renders/proto-v2"])
 r=subprocess.run(["git","commit","-m","Render 8 style-family prototypes v2"],cwd=ROOT)
-if r.returncode==0: run(["git","push"])
+if r.returncode==0:
+    for attempt in range(4):
+        subprocess.run(["git","pull","--rebase","origin","main"],cwd=ROOT)
+        if subprocess.run(["git","push"],cwd=ROOT).returncode==0: break
+    else: raise SystemExit("git push failed after retries")
 print("PROTO DONE")
