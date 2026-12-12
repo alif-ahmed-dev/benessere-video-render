@@ -50,7 +50,7 @@ const F1=({c}:{c:Cfg})=>{const {f,t,dur}=useT();const split=interpolate(t,[0.24,
  const mess=['House 1 — paid?','House 2 — cash?','House 3 — ???','Invoice #41','OVERDUE','Text: sent it ✓?'];
  return <AbsoluteFill style={{background:'#E9E4D8',fontFamily:M}}><Brand/>
  <div style={{position:'absolute',top:0,left:0,right:0,height:`${split}%`,background:'linear-gradient(180deg,#D8D2C2,#CFC7B2)',overflow:'hidden'}}>
- {mess.map((m,i)=>{const s=pop(f,6+i*9);return <div key={i} style={{position:'absolute',left:60+(i%2)*460,top:470+Math.floor(i/2)*200,transform:`rotate(${[-6,4,-3,5,-8,3][i]}deg) scale(${Math.min(s,1)})`,background:i===4?'#F6D7D2':'#FFF8DC',padding:'26px 34px',borderRadius:8,fontWeight:800,fontSize:36,color:i===4?'#B42318':'#5A5340',boxShadow:'0 16px 34px rgba(0,0,0,0.18)',opacity:fade(f,6+i*9,6)}}>{m}</div>;})}
+ {mess.map((m,i)=>{const s=pop(f,2+i*4);return <div key={i} style={{position:'absolute',left:60+(i%2)*460,top:430+Math.floor(i/2)*195,transform:`rotate(${[-6,4,-3,5,-8,3][i]}deg) scale(${Math.min(s,1)})`,background:i===4?'#F6D7D2':'#FFF8DC',padding:'26px 34px',borderRadius:8,fontWeight:800,fontSize:36,color:i===4?'#B42318':'#5A5340',boxShadow:'0 16px 34px rgba(0,0,0,0.18)',opacity:fade(f,2+i*4,6)}}>{m}</div>;})}
  <div style={{position:'absolute',top:150,left:64,right:64,zIndex:5}}><Hook c={c} size={68}/></div>
  <div style={{position:'absolute',top:120,right:56,background:'#B42318',color:'#fff',fontWeight:900,fontSize:30,padding:'10px 22px',borderRadius:999}}>$540 unpaid</div></div>
  <div style={{position:'absolute',top:`${split}%`,left:0,right:0,bottom:0,background:`linear-gradient(180deg,#FDFBF6,#E7F2EC)`,padding:'70px 64px 0',boxShadow:'0 -18px 50px rgba(0,0,0,0.22)'}}>
@@ -68,7 +68,7 @@ const F2=({c}:{c:Cfg})=>{const {f,t,dur}=useT();
  <div style={{fontWeight:900,fontSize:38,color:'#263238'}}>Guests</div>
  <div style={{background:c.color,color:'#fff',fontWeight:900,fontSize:30,padding:'8px 24px',borderRadius:999,transform:`scale(${1+0.12*Math.sin(f/6)*(t<0.4?1:0)})`}}>{t<0.4?'4 unread':'sorted ✓'}</div></div>
  <div style={{position:'absolute',top:250,left:64,right:64,display:'flex',flexDirection:'column',gap:22,opacity:interpolate(t,[0.4,0.55],[1,0.25],clamp),transform:`scale(${interpolate(t,[0.4,0.6],[1,0.94],clamp)})`}}>
- {msgs.map((m,i)=>{const at=4+i*dur*0.075;const s=pop(f,at,11);return <div key={i} style={{alignSelf:'flex-start',maxWidth:'82%',background:'#fff',borderRadius:'30px 30px 30px 8px',padding:'26px 34px',fontSize:40,fontWeight:600,color:'#263238',boxShadow:'0 14px 34px rgba(0,0,0,0.12)',opacity:fade(f,at,6),transform:`translateY(${(1-Math.min(s,1.05))*50}px) scale(${0.9+0.1*Math.min(s,1.05)})`}}>{m[0]}</div>;})}
+ {msgs.map((m,i)=>{const at=2+i*dur*0.052;const s=pop(f,at,11);return <div key={i} style={{alignSelf:'flex-start',maxWidth:'82%',background:'#fff',borderRadius:'30px 30px 30px 8px',padding:'26px 34px',fontSize:40,fontWeight:600,color:'#263238',boxShadow:'0 14px 34px rgba(0,0,0,0.12)',opacity:fade(f,at,6),transform:`translateY(${(1-Math.min(s,1.05))*50}px) scale(${0.9+0.1*Math.min(s,1.05)})`}}>{m[0]}</div>;})}
  <div style={{alignSelf:'flex-end',background:c.color,color:'#fff',borderRadius:'30px 30px 8px 30px',padding:'24px 34px',fontSize:38,fontWeight:700,opacity:fade(f,dur*0.34,8)}}>One spreadsheet. Watch ↓</div></div>
  {f>cardAt-4&&<div style={{position:'absolute',left:56,right:56,top:interpolate(t,[0.4,0.62],[1080,430],clamp),background:'#fff',borderRadius:36,padding:40,boxShadow:'0 34px 80px rgba(0,0,0,0.25)',transform:`scale(${0.9+0.1*Math.min(cs,1)})`,opacity:fade(f,cardAt,8)}}>
  <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline'}}><div style={{fontWeight:900,fontSize:34,color:c.color,letterSpacing:2}}>AIRBNB TRACKER</div>
@@ -98,7 +98,7 @@ const F3=({c}:{c:Cfg})=>{const {f,t,dur}=useT();const print=interpolate(t,[0.05,
 const F4=({c}:{c:Cfg})=>{const {f,t,dur}=useT();
  const zoom=interpolate(t,[0,0.3,0.55,0.78],[1.12,1.0,1.14,1.03],clamp);
  const cx=interpolate(t,[0,0.55,0.78],[30,-24,0],clamp);const cy=interpolate(t,[0,0.55,0.78],[30,-50,0],clamp);
- const count=Math.round(interpolate(t,[0.34,0.58],[0,1350],clamp));
+ const count=1350;
  return <AbsoluteFill style={{background:'linear-gradient(170deg,#F4F8F2,#E2EFE4)',fontFamily:M,overflow:'hidden'}}><Brand/>
  <div style={{position:'absolute',top:170,left:64,right:64,zIndex:5}}><Hook c={c} size={66}/></div>
  <div style={{position:'absolute',left:56,right:56,top:560,transform:`scale(${zoom}) translate(${cx}px,${cy}px)`,background:'#fff',borderRadius:38,padding:42,boxShadow:'0 40px 90px rgba(23,61,40,0.22)'}}>
@@ -128,7 +128,7 @@ const F5=({c}:{c:Cfg})=>{const {f,t,dur}=useT();const draw=(at:number,len=26)=>i
  <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><div style={{fontWeight:900,letterSpacing:2,color:c.color,fontSize:30}}>DAYCARE TRACKER</div>
  <div style={{position:'relative',fontWeight:900,fontSize:58,color:'#14231A'}}><span style={{background:`linear-gradient(transparent 55%, rgba(255,220,60,${fade(f,dur*0.55,10)*0.85}) 55%)`,padding:'0 10px'}}>{c.hero}</span></div></div>
  <div style={{fontSize:29,color:'#667085',fontWeight:600,marginBottom:24}}>{c.heroLabel} · 8 children · 965 child-days</div>
- <Rows c={c} start={0.36}/></div>
+ <Rows c={c} start={0.3}/></div>
  <svg style={{position:'absolute',left:120,top:1180}} width="860" height="300">
  <ellipse cx="430" cy="150" rx="400" ry="120" fill="none" stroke="#D92D20" strokeWidth="10" strokeDasharray="100" pathLength={100} strokeDashoffset={draw(dur*0.6,36)} transform="rotate(-3 430 150)"/></svg>
  <div style={{position:'absolute',right:90,top:1500,background:'#FFF3A6',padding:'22px 34px',transform:'rotate(3deg)',boxShadow:'0 18px 40px rgba(0,0,0,0.18)',fontFamily:'Caveat',fontWeight:700,fontSize:58,color:'#5A4A00',opacity:fade(f,dur*0.66,8)}}>every family ✓</div>
