@@ -19,8 +19,8 @@ const useT=()=>{const f=useCurrentFrame();const {durationInFrames}=useVideoConfi
 const pop=(f:number,at:number,damp=14)=>spring({frame:f-at,fps:30,config:{damping:damp,stiffness:160,mass:0.8}});
 const fade=(f:number,at:number,len=12)=>interpolate(f,[at,at+len],[0,1],clamp);
 const Grain=({dark=false}:{dark?:boolean})=>(<AbsoluteFill style={{opacity:dark?0.16:0.1,mixBlendMode:'overlay',backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")`}}/>);
-const Brand=({light=false}:{light?:boolean})=>(<div style={{position:'absolute',top:54,left:0,right:0,display:'flex',justifyContent:'center',alignItems:'center',gap:14,zIndex:50}}>
-<Img src={staticFile('logo.png')} style={{width:52,height:52}}/><div style={{fontFamily:M,fontWeight:800,fontSize:30,letterSpacing:2,color:light?'#FDFBF6':'#173D28'}}>BENESSERE OFFICIAL</div></div>);
+const Brand=({light:lightProp=false}:{light?:boolean})=>{const {t}=useT();const light=lightProp||t>0.79;return (<div style={{position:'absolute',top:54,left:0,right:0,display:'flex',justifyContent:'center',alignItems:'center',gap:14,zIndex:50}}>
+<Img src={staticFile('logo.png')} style={{width:52,height:52}}/><div style={{fontFamily:M,fontWeight:800,fontSize:30,letterSpacing:2,color:light?'#FDFBF6':'#173D28'}}>BENESSERE OFFICIAL</div></div>);};
 const Caption=({c,light=false}:{c:Cfg;light?:boolean})=>{const {f,t,dur}=useT();
  const lines=[c.hook,'One spreadsheet.',c.every.join(', ')+'.',c.name+'.','$24 once. Link in bio.'];
  const bounds=[0,0.27,0.37,0.62,0.79];let i=0;bounds.forEach((b,j)=>{if(t>=b)i=j;});
@@ -50,7 +50,7 @@ const F1=({c}:{c:Cfg})=>{const {f,t,dur}=useT();const split=interpolate(t,[0.24,
  const mess=['House 1 — paid?','House 2 — cash?','House 3 — ???','Invoice #41','OVERDUE','Text: sent it ✓?'];
  return <AbsoluteFill style={{background:'#E9E4D8',fontFamily:M}}><Brand/>
  <div style={{position:'absolute',top:0,left:0,right:0,height:`${split}%`,background:'linear-gradient(180deg,#D8D2C2,#CFC7B2)',overflow:'hidden'}}>
- {mess.map((m,i)=>{const s=pop(f,6+i*9);return <div key={i} style={{position:'absolute',left:70+(i%2)*430,top:190+Math.floor(i/2)*210,transform:`rotate(${[-6,4,-3,5,-8,3][i]}deg) scale(${Math.min(s,1)})`,background:i===4?'#F6D7D2':'#FFF8DC',padding:'26px 34px',borderRadius:8,fontWeight:800,fontSize:36,color:i===4?'#B42318':'#5A5340',boxShadow:'0 16px 34px rgba(0,0,0,0.18)',opacity:fade(f,6+i*9,6)}}>{m}</div>;})}
+ {mess.map((m,i)=>{const s=pop(f,6+i*9);return <div key={i} style={{position:'absolute',left:60+(i%2)*460,top:470+Math.floor(i/2)*200,transform:`rotate(${[-6,4,-3,5,-8,3][i]}deg) scale(${Math.min(s,1)})`,background:i===4?'#F6D7D2':'#FFF8DC',padding:'26px 34px',borderRadius:8,fontWeight:800,fontSize:36,color:i===4?'#B42318':'#5A5340',boxShadow:'0 16px 34px rgba(0,0,0,0.18)',opacity:fade(f,6+i*9,6)}}>{m}</div>;})}
  <div style={{position:'absolute',top:150,left:64,right:64,zIndex:5}}><Hook c={c} size={68}/></div>
  <div style={{position:'absolute',top:120,right:56,background:'#B42318',color:'#fff',fontWeight:900,fontSize:30,padding:'10px 22px',borderRadius:999}}>$540 unpaid</div></div>
  <div style={{position:'absolute',top:`${split}%`,left:0,right:0,bottom:0,background:`linear-gradient(180deg,#FDFBF6,#E7F2EC)`,padding:'70px 64px 0',boxShadow:'0 -18px 50px rgba(0,0,0,0.22)'}}>
@@ -61,7 +61,7 @@ const F1=({c}:{c:Cfg})=>{const {f,t,dur}=useT();const split=interpolate(t,[0.24,
 
 /* F2 Chat Story */
 const F2=({c}:{c:Cfg})=>{const {f,t,dur}=useT();
- const msgs:[string,boolean][]=[['Hi! Did my payment go through?',false],['The cabin was amazing 😍',false],['Cleaning fee looks different?',false],['Can you send the total?',false]];
+ const msgs:[string,boolean][]=[['Hi! Did my payment go through?',false],['The cabin was amazing!',false],['Cleaning fee looks different?',false],['Can you send the total?',false]];
  const cardAt=dur*0.4;const cs=pop(f,cardAt,14);
  return <AbsoluteFill style={{background:'linear-gradient(180deg,#ECEFF1,#DDE3E6)',fontFamily:M}}><Brand/>
  <div style={{position:'absolute',top:150,left:64,right:64,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
@@ -89,15 +89,15 @@ const F3=({c}:{c:Cfg})=>{const {f,t,dur}=useT();const print=interpolate(t,[0.05,
  {lines.map((l,i)=>{const at=dur*(0.3+i*0.06);return <div key={i} style={{display:'flex',justifyContent:'space-between',fontSize:34,padding:'15px 0',opacity:fade(f,at,5),color:i===3?'#B42318':'#1D2939'}}><span>{l[0]}</span><b>{l[1]}</b></div>;})}
  <div style={{borderTop:'3px dashed #98A2B3',margin:'30px 0'}}/>
  <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><span style={{fontSize:36,fontWeight:700}}>NET PROFIT</span>
- <span style={{fontSize:64,fontWeight:700,color:'#2E7D4F',opacity:fade(f,dur*0.62,8)}}>{c.hero}</span></div>
+ <span style={{fontSize:64,fontWeight:700,color:'#2E7D4F',opacity:fade(f,dur*0.56,8)}}>{c.hero}</span></div>
  <div style={{marginTop:44,textAlign:'center',fontSize:30,letterSpacing:6}}>|||| ||| |||| | |||||</div>
  <div style={{position:'absolute',right:44,bottom:210,border:'6px solid #2E7D4F',color:'#2E7D4F',fontWeight:700,fontSize:46,padding:'8px 30px',borderRadius:14,transform:`rotate(-10deg) scale(${Math.min(pop(f,dur*0.66,10),1.1)})`,opacity:fade(f,dur*0.66,4)}}>PROFIT ✓</div></div>
  <Grain dark/><Caption c={c} light/><EndCard c={c} font='JetBrains Mono'/></AbsoluteFill>;};
 
 /* F4 Dashboard Zoom-Tour */
 const F4=({c}:{c:Cfg})=>{const {f,t,dur}=useT();
- const zoom=interpolate(t,[0,0.3,0.55,0.78],[1.25,1.0,1.32,1.05],clamp);
- const cx=interpolate(t,[0,0.55,0.78],[120,-60,0],clamp);const cy=interpolate(t,[0,0.55,0.78],[80,-120,0],clamp);
+ const zoom=interpolate(t,[0,0.3,0.55,0.78],[1.12,1.0,1.14,1.03],clamp);
+ const cx=interpolate(t,[0,0.55,0.78],[30,-24,0],clamp);const cy=interpolate(t,[0,0.55,0.78],[30,-50,0],clamp);
  const count=Math.round(interpolate(t,[0.34,0.58],[0,1350],clamp));
  return <AbsoluteFill style={{background:'linear-gradient(170deg,#F4F8F2,#E2EFE4)',fontFamily:M,overflow:'hidden'}}><Brand/>
  <div style={{position:'absolute',top:170,left:64,right:64,zIndex:5}}><Hook c={c} size={66}/></div>
@@ -144,14 +144,14 @@ const F6=({c}:{c:Cfg})=>{const {f,t,dur}=useT();
  <div style={{position:'absolute',top:330,left:60,right:60,textAlign:'center',transform:`scale(${0.82+0.18*Math.min(s,1.05)}) rotate(${idx%2?-1.4:1.2}deg)`}}>
  <div style={{fontSize:idx===3?150:300,lineHeight:0.95,color:'#FDFBF6',letterSpacing:1}}>{states[idx][0]}</div>
  <div style={{fontSize:idx===3?130:210,lineHeight:0.98,color:'#D9F99D'}}>{states[idx][1]}</div></div>
- <div style={{position:'absolute',left:0,right:0,bottom:470,display:'flex',justifyContent:'center',gap:18}}>
+ <div style={{position:'absolute',left:0,right:0,bottom:250,display:'flex',justifyContent:'center',gap:18}}>
  {c.rows.map((r,i)=>{const a=dur*(0.56+i*0.05);return <div key={i} style={{background:'#FDFBF6',borderRadius:18,padding:'18px 24px',textAlign:'center',opacity:fade(f,a,6),transform:`translateY(${(1-Math.min(pop(f,a),1))*40}px) rotate(${[-2,1.5,-1,2][i]}deg)`}}>
  <div style={{fontFamily:M,fontWeight:800,fontSize:24,color:'#667085'}}>{r[0].toUpperCase()}</div>
  <div style={{fontWeight:400,fontSize:52,color:r[2]==='LOSS'?'#D92D20':c.color}}>{r[1]}</div></div>;})}</div>
  <Grain dark/><Caption c={c} light/><EndCard c={c} font='Anton'/></AbsoluteFill>;};
 
 /* F7 Swiss Grid */
-const F7=({c}:{c:Cfg})=>{const {f,t,dur}=useT();const count=Math.round(interpolate(t,[0.08,0.5],[0,438300],{...clamp,easing:(x:number)=>1-Math.pow(1-x,3)}));
+const F7=({c}:{c:Cfg})=>{const {f,t,dur}=useT();const count=Math.round(interpolate(t,[0.01,0.3],[0,438300],{...clamp,easing:(x:number)=>1-Math.pow(1-x,3)}));
  const rule=(at:number)=>interpolate(f,[at,at+24],[0,100],clamp);
  return <AbsoluteFill style={{background:'#FDFBF6',fontFamily:M,color:'#101828'}}><Brand/>
  <div style={{position:'absolute',top:180,left:72,right:72,display:'flex',justifyContent:'space-between',fontSize:27,fontWeight:700,letterSpacing:6,color:'#667085'}}>
