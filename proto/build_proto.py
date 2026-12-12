@@ -34,7 +34,7 @@ os.makedirs(os.path.join(ROOT,"output"),exist_ok=True)
 for cid,slug,voice in IDS:
     dur=voice+2.6; silent=f"/tmp/{cid}-silent.mp4"; sfx=f"/tmp/{cid}-sfx.wav"
     out=os.path.join(ROOT,"renders","proto-v2",cid+".mp4")
-    run(["npx","remotion","render","proto/src/index.ts",cid,silent,"--public-dir=proto/assets","--concurrency=2","--codec=h264","--crf=17"])
+    run(["npx","remotion","render","proto/src/index.tsx",cid,silent,"--public-dir=proto/assets","--concurrency=2","--codec=h264","--crf=17"])
     sfx_wav(sfx,dur,cid[:2])
     run(["ffmpeg","-y","-i",silent,"-i",os.path.join(PROTO,"assets",slug+".mp3"),"-i",sfx,
          "-filter_complex","[1:a]adelay=150|150,apad=whole_dur=%.2f[v];[2:a]volume=0.55[s];[v][s]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]"%dur,
