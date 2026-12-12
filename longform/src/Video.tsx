@@ -618,7 +618,9 @@ function Scene({ beat, lf, p }: { beat: Beat; lf: number; p: number }) {
       return (
         <Center>
           <div style={{ display: "flex", alignItems: "center", gap: 70 }}>
-            <Img src={staticFile("logo.png")} style={{ width: 240, height: 240 }} />
+            <div style={{ width: 260, height: 260, background: "#fff", borderRadius: 58, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 24px 60px rgba(20,53,31,.2)" }}>
+              <Img src={staticFile("logo.png")} style={{ width: 215, height: 215 }} />
+            </div>
             <div style={{ textAlign: "left" }}>
               <div style={{ fontFamily: FONT, fontSize: 110, fontWeight: 800, color: DARK, lineHeight: 1.05 }}>
                 Free. <span style={{ color: GREEN }}>Forever.</span>
@@ -683,7 +685,9 @@ function Scene({ beat, lf, p }: { beat: Beat; lf: number; p: number }) {
             </>
           ) : (
             <div style={{ textAlign: "center", opacity: interpolate(p, [0.66, 0.76], [0, 1], clamp) }}>
-              <Img src={staticFile("logo.png")} style={{ width: 230, height: 230, margin: "0 auto" }} />
+              <div style={{ width: 250, height: 250, margin: "0 auto", background: "#FDFBF6", borderRadius: 56, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 24px 60px rgba(0,0,0,.3)" }}>
+                <Img src={staticFile("logo.png")} style={{ width: 205, height: 205 }} />
+              </div>
               <div style={{ fontFamily: FONT, fontSize: 76, fontWeight: 800, color: "#fff", marginTop: 26 }}>Benessere Official</div>
               <div style={{ fontFamily: FONT, fontSize: 40, fontWeight: 600, color: "#CFE8D6", marginTop: 14 }}>
                 Simple spreadsheet tools for people who run a small business alone.
