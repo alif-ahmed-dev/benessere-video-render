@@ -72,6 +72,15 @@ def main():
                     help="skip the Remotion render; re-mix audio onto out/video-silent.mp4")
     args = ap.parse_args()
 
+    # Long-form tutorial route: --frames longform renders longform/ project
+    # (1920x1080 landlord tutorial) instead of the vertical promo.
+    if args.frames == "longform":
+        out = os.path.abspath(args.out or os.path.join(D, "output", "landlord-tutorial.mp4"))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        run([sys.executable, os.path.join(D, "longform", "build_longform.py"),
+             "--out", out, "--concurrency", args.concurrency], cwd=D)
+        return
+
     cfg = read_config()
     dur = cfg["frames"] / 30.0
     out = args.out or os.path.join(D, "out", "promo-20s-vertical.mp4")

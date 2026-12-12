@@ -1,0 +1,326 @@
+{
+ "fps": 30,
+ "totalDur": 305.708,
+ "beats": [
+  {
+   "id": "hook1",
+   "chapter": "The rent money that quietly disappears",
+   "scene": "hook",
+   "text": "Your tenant paid you this month. But did they pay you... all of it?",
+   "key": "Did they pay you ALL of it?",
+   "start": 0.4,
+   "voiceDur": 3.976,
+   "dur": 4.726
+  },
+  {
+   "id": "hook2",
+   "chapter": null,
+   "scene": "montage",
+   "text": "Most small landlords lose rent money in the gaps. A partial payment nobody wrote down. A balance nobody chased.",
+   "key": "Rent money lost in the gaps",
+   "start": 5.126,
+   "voiceDur": 7.887,
+   "dur": 8.267
+  },
+  {
+   "id": "hook3",
+   "chapter": null,
+   "scene": "sheet-intro",
+   "text": "In the next six minutes, I'll show you one simple spreadsheet that fixes that. And the template is free. Link below.",
+   "key": "One spreadsheet. Free template.",
+   "start": 13.393,
+   "voiceDur": 7.474,
+   "dur": 7.854
+  },
+  {
+   "id": "prob1",
+   "chapter": "The problem: notebooks, texts, bank statements",
+   "scene": "icons",
+   "text": "If you own one, two, maybe a few rentals, you probably track rent the way everyone starts: memory, messages, and hope.",
+   "key": "Memory. Messages. Hope.",
+   "start": 21.247,
+   "voiceDur": 8.054,
+   "dur": 8.804
+  },
+  {
+   "id": "prob2",
+   "chapter": null,
+   "scene": "phone",
+   "text": "It works, until a tenant pays late. Or pays half. Or says, I paid that last month, and you're scrolling your bank app at midnight, trying to prove it.",
+   "key": "Scrolling your bank app at midnight",
+   "start": 30.05,
+   "voiceDur": 9.414,
+   "dur": 9.794
+  },
+  {
+   "id": "prob3",
+   "chapter": null,
+   "scene": "statement",
+   "text": "Here's the truth nobody tells new landlords: the rent isn't the hard part. Knowing where you stand is the hard part.",
+   "key": "Knowing where you stand",
+   "start": 39.844,
+   "voiceDur": 7.539,
+   "dur": 7.919
+  },
+  {
+   "id": "prob4",
+   "chapter": null,
+   "scene": "software",
+   "text": "And you don't need property-management software with a monthly fee to know it. If you run a few units yourself, one honest spreadsheet beats a dashboard you'll never open.",
+   "key": "No monthly fee. One honest spreadsheet.",
+   "start": 47.763,
+   "voiceDur": 10.772,
+   "dur": 11.152
+  },
+  {
+   "id": "prob5",
+   "chapter": null,
+   "scene": "sheet-intro2",
+   "text": "So let's fix it. This is the exact sheet.",
+   "key": "This is the exact sheet",
+   "start": 58.915,
+   "voiceDur": 2.843,
+   "dur": 3.223
+  },
+  {
+   "id": "walk1",
+   "chapter": "The sheet walkthrough: due, paid, balance",
+   "scene": "sheet-full",
+   "text": "One tab. That's it. No software, no monthly fee, no accounting degree.",
+   "key": "One tab. That's it.",
+   "start": 62.138,
+   "voiceDur": 5.136,
+   "dur": 5.886
+  },
+  {
+   "id": "walk2",
+   "chapter": null,
+   "scene": "sheet-sample",
+   "text": "When you download it, it comes with sample data. Two properties, January to June. So you can see exactly how a filled-in tracker looks, before you touch anything.",
+   "key": "Sample data: Jan to Jun",
+   "start": 68.024,
+   "voiceDur": 10.428,
+   "dur": 10.808
+  },
+  {
+   "id": "walk3",
+   "chapter": null,
+   "scene": "setup",
+   "text": "Setting up is five minutes. Delete the sample rows, type your property names, your tenants, and the monthly rent. Done. That's the whole setup.",
+   "key": "5-minute setup",
+   "start": 78.832,
+   "voiceDur": 9.287,
+   "dur": 9.667
+  },
+  {
+   "id": "walk4",
+   "chapter": null,
+   "scene": "rent-cols",
+   "text": "Now the top section: rent. One row per property, per month. Month, property, tenant... rent due, rent paid, and balance.",
+   "key": "Due \u00b7 Paid \u00b7 Balance",
+   "start": 88.499,
+   "voiceDur": 8.17,
+   "dur": 8.55
+  },
+  {
+   "id": "walk5",
+   "chapter": null,
+   "scene": "yellow-blue",
+   "text": "Yellow cells are where you type. Blue cells are formulas. They do the maths, so you never have to. If a cell is blue, you never touch it.",
+   "key": "Yellow = you type \u00b7 Blue = formula",
+   "start": 97.048,
+   "voiceDur": 8.67,
+   "dur": 9.05
+  },
+  {
+   "id": "walk6",
+   "chapter": null,
+   "scene": "maple",
+   "text": "Watch a real example. Maple Street Duplex, two units. Rent due: two thousand four hundred. Paid: two thousand four hundred. Balance: zero. Beautiful.",
+   "key": "Maple St: $2,400 due \u00b7 $2,400 paid \u00b7 $0",
+   "start": 106.099,
+   "voiceDur": 11.453,
+   "dur": 11.833
+  },
+  {
+   "id": "walk7",
+   "chapter": null,
+   "scene": "oak",
+   "text": "Now the row that matters. Oak Avenue House. Due: one thousand three hundred fifty. Paid... zero.",
+   "key": "Oak Ave: $1,350 due \u00b7 $0 paid",
+   "start": 117.932,
+   "voiceDur": 6.518,
+   "dur": 6.898
+  },
+  {
+   "id": "walk8",
+   "chapter": null,
+   "scene": "owed",
+   "text": "See that? No digging. No guessing. The sheet just tells you: this tenant owes you one thousand three hundred fifty dollars.",
+   "key": "$1,350 still owed",
+   "start": 124.83,
+   "voiceDur": 7.936,
+   "dur": 8.316
+  },
+  {
+   "id": "walk9",
+   "chapter": null,
+   "scene": "partial",
+   "text": "And when they pay part of it, say they hand you some cash mid-month, you type what actually arrived, and the balance updates itself. Partial payments stop disappearing. That one habit saves more rent money than anything else in this video.",
+   "key": "Log what actually arrived",
+   "start": 133.146,
+   "voiceDur": 15.049,
+   "dur": 15.429
+  },
+  {
+   "id": "walk10",
+   "chapter": null,
+   "scene": "excel-sheets",
+   "text": "Quick question I always get: Excel, or Google Sheets? Both. It's one file. Open it in Excel, or upload it to Google Drive and open it with Sheets. Every formula works in both.",
+   "key": "Excel AND Google Sheets",
+   "start": 148.576,
+   "voiceDur": 13.51,
+   "dur": 13.89
+  },
+  {
+   "id": "walk11",
+   "chapter": null,
+   "scene": "due-paid-balance",
+   "text": "That's the whole rent system. Due, paid, balance. If you can type three numbers, you can run this.",
+   "key": "If you can type 3 numbers\u2026",
+   "start": 162.466,
+   "voiceDur": 6.315,
+   "dur": 6.695
+  },
+  {
+   "id": "exp1",
+   "chapter": "Expenses + the monthly summary",
+   "scene": "expenses",
+   "text": "Second section: expenses. Date, property, category, amount. A repair, insurance, property tax. When you pay it, you log it. Ten seconds.",
+   "key": "Log it in 10 seconds",
+   "start": 169.161,
+   "voiceDur": 10.325,
+   "dur": 11.075
+  },
+  {
+   "id": "exp2",
+   "chapter": null,
+   "scene": "profit-q",
+   "text": "Why bother? Because rent collected is not profit. And this third section proves it.",
+   "key": "Rent collected \u2260 profit",
+   "start": 180.235,
+   "voiceDur": 5.189,
+   "dur": 5.569
+  },
+  {
+   "id": "exp3",
+   "chapter": null,
+   "scene": "summary-cols",
+   "text": "The monthly summary. Every month: rent collected, rent outstanding, expenses, and net. All automatic. You never add anything up yourself.",
+   "key": "Collected \u00b7 Outstanding \u00b7 Expenses \u00b7 Net",
+   "start": 185.805,
+   "voiceDur": 9.983,
+   "dur": 10.363
+  },
+  {
+   "id": "exp4",
+   "chapter": null,
+   "scene": "summary-numbers",
+   "text": "Look at six months of sample data. Rent due: twenty-two thousand five hundred. Collected: twenty-one thousand, one fifty. The gap? That same one thousand three hundred fifty, still outstanding. Nothing hides.",
+   "key": "$22,500 due \u00b7 $21,150 collected \u00b7 $1,350 gap",
+   "start": 196.168,
+   "voiceDur": 14.586,
+   "dur": 14.966
+  },
+  {
+   "id": "exp5",
+   "chapter": null,
+   "scene": "net",
+   "text": "And after expenses, net profit: two thousand fifteen dollars. Occupancy: ninety-one point seven percent. That's your rental business, on one screen.",
+   "key": "Net $2,015 \u00b7 Occupancy 91.7%",
+   "start": 211.134,
+   "voiceDur": 10.676,
+   "dur": 11.056
+  },
+  {
+   "id": "rout1",
+   "chapter": "The 5-minute monthly routine",
+   "scene": "timer",
+   "text": "Here's your whole job, once a month. Ready?",
+   "key": "Once a month. Ready?",
+   "start": 222.19,
+   "voiceDur": 2.573,
+   "dur": 3.323
+  },
+  {
+   "id": "rout2",
+   "chapter": null,
+   "scene": "checklist",
+   "text": "One: enter the rent that arrived. Two: add any bills or repairs you paid. Three: glance at the summary. Collected, outstanding, net.",
+   "key": "Enter rent \u00b7 Add bills \u00b7 Glance",
+   "start": 225.513,
+   "voiceDur": 9.862,
+   "dur": 10.242
+  },
+  {
+   "id": "rout3",
+   "chapter": null,
+   "scene": "coffee",
+   "text": "Five minutes. That's the routine. No evenings lost to bank statements. No midnight scrolling.",
+   "key": "Five minutes. Done.",
+   "start": 235.755,
+   "voiceDur": 6.021,
+   "dur": 6.401
+  },
+  {
+   "id": "rout4",
+   "chapter": null,
+   "scene": "mistakes",
+   "text": "Two mistakes to avoid. First: only writing down full payments. Partial payments are exactly the ones that vanish. Log what arrived, every time. Second: waiting until tax season. Five minutes a month beats one miserable weekend in April.",
+   "key": "2 mistakes to avoid",
+   "start": 242.156,
+   "voiceDur": 17.847,
+   "dur": 18.227
+  },
+  {
+   "id": "rout5",
+   "chapter": null,
+   "scene": "tax",
+   "text": "Do the routine, and at tax time your income and expenses are already organised, month by month, ready to hand over.",
+   "key": "Tax time: already organised",
+   "start": 260.382,
+   "voiceDur": 8.016,
+   "dur": 8.396
+  },
+  {
+   "id": "cta1",
+   "chapter": "Free download + the full version",
+   "scene": "cta-free",
+   "text": "The lite version you just saw is free. Forever. Link in the description. Download it, open it in Excel or Google Sheets, and put your first property in today.",
+   "key": "Free forever \u2014 link below",
+   "start": 268.778,
+   "voiceDur": 10.966,
+   "dur": 11.716
+  },
+  {
+   "id": "cta2",
+   "chapter": null,
+   "scene": "cta-full",
+   "text": "And when you outgrow one tab, more properties, leases and deposits to track, late fees, repairs, a dashboard, tax categories ready for your C P A, the full tracker is twenty-four dollars. Once. No subscription, ever.",
+   "key": "Full tracker: $24 once",
+   "start": 280.494,
+   "voiceDur": 15.821,
+   "dur": 16.201
+  },
+  {
+   "id": "cta3",
+   "chapter": null,
+   "scene": "closing",
+   "text": "Stop guessing what your rentals earned. Start knowing. Links are below, and I'll see you in the next one.",
+   "key": "Stop guessing. Start knowing.",
+   "start": 296.695,
+   "voiceDur": 6.433,
+   "dur": 6.813
+  }
+ ]
+}
