@@ -96,5 +96,29 @@ def main():
          "-movflags", "+faststart", out])
     print("wrote:", out)
 
+    # Publish our own copy under a stable name (workflow publish step races
+    # with concurrent runs; pull-rebase + retry here is resilient).
+    repo = os.path.abspath(os.path.join(D, ".."))
+    if os.path.isdir(os.path.join(repo, ".git")):
+        import shutil, time
+        dst = os.path.join(repo, "renders", "landlord-tutorial-v1.mp4")
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy(out, dst)
+        def git(*a):
+            return subprocess.run(["git", "-C", repo] + list(a),
+                                  capture_output=True, text=True)
+        git("config", "user.name", "muse-render-bot")
+        git("config", "user.email", "muse-render-bot@users.noreply.github.com")
+        git("add", "renders/landlord-tutorial-v1.mp4")
+        git("commit", "-m", "Render landlord long-form tutorial v1")
+        for attempt in range(6):
+            r = git("push")
+            if r.returncode == 0:
+                print("published renders/landlord-tutorial-v1.mp4")
+                break
+            print("push rejected, pull-rebase retry", attempt)
+            git("pull", "--rebase")
+            time.sleep(5)
+
 if __name__ == "__main__":
     main()
