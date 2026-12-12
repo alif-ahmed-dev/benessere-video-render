@@ -36,8 +36,6 @@ def collect():
         for n in names:
             p = os.path.join(root, n)
             rel = os.path.relpath(p, PROJ)
-            if rel.startswith("public/fonts") or rel == "public/logo.png":
-                continue  # copied from repo root public/ at build time
             files["longform/" + rel] = p
     return files
 
