@@ -12,7 +12,7 @@ except ImportError:
     from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS, DUR = 1080, 1920, 30, 30
-D = os.path.dirname(os.path.abspath(__file__))
+D = os.path.join(os.getcwd(), "demo-dec15") if os.path.exists(os.path.join(os.getcwd(),"demo-dec15","dashboard.png")) else os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "output/promo-30s-vertical.mp4"
 CREAM, GREEN, INK, AMBER, WHITE = (253,251,246), (37,107,66), (26,26,26), (180,83,9), (255,255,255)
 LIGHT = (232,243,236)
