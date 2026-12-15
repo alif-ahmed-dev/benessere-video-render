@@ -39,7 +39,8 @@ SEG=[
  (3.0,8.6,"Stop tracking rent across scattered texts and spreadsheets.","Stop tracking rent across scattered texts and spreadsheets."),
  (8.6,13.6,"See what is due, paid, or overdue for each unit.","See what's due, paid, or overdue for each unit."),
  (13.6,21.5,"Track repairs. Monitor income and expenses in one spreadsheet.","Track repairs, monitor rental income and expenses, and review your year in one simple spreadsheet."),
- (25.6,29.8,"Start free — link in bio. Full version $24 once.","Start free, link in bio. Pay just twenty-four dollars once. No monthly subscription."),
+ (21.5,24.0,"Tax categories, ready for your CPA.","Tax categories, ready for your C P A."),
+ (24.2,29.8,"Get the tracker — $24 once. No monthly fee.","Get the tracker. Twenty-four dollars once. No monthly fee. Start free, link in bio."),
 ]
 
 def caption(d,t):
@@ -55,7 +56,7 @@ def caption(d,t):
 def cursor(d,x,y):
     d.polygon([(x,y),(x,y+64),(x+18,y+48),(x+30,y+76),(x+44,y+68),(x+32,y+42),(x+56,y+42)],fill=INK,outline=WHITE)
 
-def sheet(d,title,cols,rows,colw,y0=400,rh=88,fs=38,sel=None,hlrow=None,tab="Monthly Income"):
+def sheet(d,title,cols,rows,colw,y0=400,rh=100,fs=42,sel=None,hlrow=None,tab="Monthly Income"):
     # app bar + formula bar
     d.rectangle([0,y0-130,W,y0-58],fill=DGREEN)
     d.text((36,y0-116),title,font=font(42),fill=WHITE)
@@ -129,7 +130,7 @@ def frame(t):
     COLS=["Month","Property","Due","Received","Balance"]; CW=[170,240,150,200,256]
     if t<3.0:
         headline(d,"Managing 2-10 rental units?",70,72)
-        y=sheet(d,"Monthly Income",COLS,rent_rows("$2,400","$0"),CW,y0=400,fs=38)
+        y=sheet(d,"Monthly Income",COLS,rent_rows("$2,400","$0"),CW,y0=400,fs=42)
         tabs(d,"Monthly Income",y+24)
         d.text((36,y+130),"Sample data Jan-Jun 2026",font=font(32,False),fill=(107,114,128))
     elif t<8.6:
@@ -137,14 +138,14 @@ def frame(t):
         rec=typed("2400",t,3.6,6.2); done=t>=6.2
         rows=rent_rows(("$2,400" if done else rec),("$0  PAID" if done else "$2,400"))
         # Maple Jun is data row index 4 -> sheet row 8 (header row3); Received=D8, Balance=E8=C8-D8
-        y=sheet(d,"Monthly Income",COLS,rows,CW,y0=400,fs=38,sel=(4,3,"D8",rec if not done else "2400"))
+        y=sheet(d,"Monthly Income",COLS,rows,CW,y0=400,fs=42,sel=(4,3,"D8",rec if not done else "2400"))
         tabs(d,"Monthly Income",y+24); cursor(d,760,1010)
         if done: headline(d,"E8 =C8-D8  ->  $0 PAID",y+130,56,GREEN)
     elif t<13.6:
         headline(d,"Who still owes you?",80,68)
         pulse=int(t*2)%2==0
         # Oak Jun data row 5 -> sheet row 9; Balance E9, formula =C9-D9 = 1350-0
-        y=sheet(d,"Monthly Income",COLS,rent_rows("$2,400","$0  PAID"),CW,y0=400,fs=38,
+        y=sheet(d,"Monthly Income",COLS,rent_rows("$2,400","$0  PAID"),CW,y0=400,fs=42,
                 sel=(5,4,"E9","=C9-D9"),hlrow=5 if pulse else None)
         tabs(d,"Monthly Income",y+24)
         headline(d,"Oak Ave: $1,350 OVERDUE",y+130,60,RED)
@@ -158,21 +159,21 @@ def frame(t):
               ["Apr 10","Oak Ave","Repairs","Water heater","$420"],
               ["May 22","Maple St","Repairs","Door lock","$120"]]
         # faucet data row 3 -> sheet row 7; Amount=E7
-        y=sheet(d,"Expenses",["Date","Property","Category","Description","Amount"],rows,[160,220,210,250,176],y0=400,fs=36,
+        y=sheet(d,"Expenses",["Date","Property","Category","Description","Amount"],rows,[160,220,210,250,176],y0=400,fs=40,
                 sel=(3,4,"E7",amt if not done else "185"),tab="Expenses")
         tabs(d,"Expenses",y+24); cursor(d,880,920)
         if done: headline(d,"Dated. Categorised.",y+130,58,GREEN)
-    elif t<22.6:
+    elif t<21.8:
         headline(d,"Dashboard totals itself",80,64)
-        p=min(1,max(0,(t-19.9)/2.2)); e=1-(1-p)**3
-        rows=[["Rent collected (Jan-Jun)",f"${int(21150*e):,}"],
+        p=min(1,max(0,(t-19.8)/1.8)); e=1-(1-p)**3
+        rows=[["Maple St collected",f"${int(14400*e):,} / $14,400"],
+              ["Oak Ave collected",f"${int(6750*e):,} / $8,100"],
               ["Overdue rent","$1,350"],
               ["Total expenses",f"${int(19185*e):,}"],
-              ["Net profit",f"${int(2015*e):,}"],
-              ["Collection rate","94%"]]
+              ["Net profit",f"${int(2015*e):,}"]]
         y=sheet(d,"Dashboard - Year to Date",["","Amount"],rows,[600,416],y0=400,rh=96,fs=46,tab="Dashboard")
         tabs(d,"Dashboard",y+24)
-    elif t<25.6:
+    elif t<24.0:
         headline(d,"Tax-ready categories",80,64)
         # real Tax Summary: 13620+3180+1440+725+145+75=19185
         rows=[["Mortgage","$13,620"],["Property tax","$3,180"],["Insurance","$1,440"],
@@ -182,12 +183,11 @@ def frame(t):
         tabs(d,"Dashboard",y+24)
         headline(d,"Hand it to your CPA.",y+130,56,GREEN)
     else:
-        headline(d,"Start free.",300,96,GREEN)
-        headline(d,"Free lite tracker",510,68)
-        headline(d,"link in bio",620,56)
-        headline(d,"Full version $24 once",820,72)
-        headline(d,"No monthly subscription.",950,56)
-        headline(d,"Excel + Google Sheets",1080,50)
+        headline(d,"Get the tracker",320,92,GREEN)
+        headline(d,"$24 once",500,110)
+        headline(d,"No monthly fee.",680,72)
+        headline(d,"Start free — link in bio",860,60)
+        headline(d,"Excel + Google Sheets",990,52)
     caption(d,t)
     return img
 
