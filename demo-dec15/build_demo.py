@@ -5,7 +5,11 @@ overdue 1350, net 2015, Maple 2400 paid, Oak 1350 overdue,
 expenses: faucet 185 (Feb 15), water heater 420 (Apr 10).
 PIL frames -> ffmpeg. No music, no voice (halal)."""
 import os, subprocess, sys
-from PIL import Image, ImageDraw, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:
+    subprocess.run([sys.executable,"-m","pip","install","--quiet","pillow"],check=True)
+    from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS, DUR = 1080, 1920, 30, 30
 D = os.path.dirname(os.path.abspath(__file__))
