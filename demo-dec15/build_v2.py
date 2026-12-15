@@ -35,12 +35,12 @@ def wrap(d,text,f,maxw):
 
 # voice segments: (start, end, caption, spoken)
 SEG=[
- (0.2,3.0,"Still chasing rent across your units?","Still chasing rent across your units?"),
- (3.0,8.6,"Type the rent you received. Balance flips to zero: PAID.","Type the rent you received. The balance flips to zero. Paid."),
- (8.6,13.6,"Oak Ave still owes $1,350. Overdue, in red. No guessing.","Oak Ave still owes thirteen fifty. Overdue, in red. No guessing."),
- (13.6,19.6,"Add the repair: leaky faucet, $185. Categorised for tax time.","Add the repair. Leaky faucet, one eighty-five. Categorised for tax time."),
- (19.6,25.6,"Dashboard totals itself: $21,150 collected, $2,015 net.","The dashboard totals itself. Twenty-one thousand one fifty collected. Two thousand fifteen net."),
- (25.6,29.8,"Free lite tracker in bio. Full version $24, once. No monthly fee.","Free lite tracker in bio. Full version, twenty-four dollars, once. No monthly fee."),
+ (0.2,3.0,"Managing 2-10 rental units?","Managing two to ten rental units?"),
+ (3.0,8.6,"Stop tracking rent across scattered texts and spreadsheets.","Stop tracking rent across scattered texts and spreadsheets."),
+ (8.6,13.6,"See what is due, paid, or overdue for each unit.","See what's due, paid, or overdue for each unit."),
+ (13.6,19.6,"Track repairs.","Track repairs."),
+ (19.6,25.6,"Monitor income and expenses. Review your year in one spreadsheet.","Monitor rental income and expenses, and review your year in one simple spreadsheet."),
+ (25.6,29.8,"Pay just $24 once. No monthly subscription.","Pay just twenty-four dollars once. No monthly subscription."),
 ]
 
 def caption(d,t):
@@ -58,13 +58,13 @@ def cursor(d,x,y):
 
 def sheet(d,title,cols,rows,colw,y0=430,rh=118,fs=44,sel=None,hlrow=None,tab="Monthly Income"):
     # app bar + formula bar
-    d.rectangle([0,300,W,372],fill=DGREEN)
-    d.text((36,314),title,font=font(42),fill=WHITE)
-    d.rectangle([0,372,W,y0],fill=WHITE)
-    d.rectangle([16,382,110,y0-10],outline=LINE,width=2)
-    d.text((28,386),sel[2] if sel else "A1",font=font(34,False),fill=INK)
-    d.rectangle([122,382,W-16,y0-10],outline=LINE,width=2)
-    d.text((140,386),sel[3] if sel else "",font=font(34,False),fill=INK)
+    d.rectangle([0,y0-130,W,y0-58],fill=DGREEN)
+    d.text((36,y0-116),title,font=font(42),fill=WHITE)
+    d.rectangle([0,y0-58,W,y0],fill=WHITE)
+    d.rectangle([16,y0-48,110,y0-10],outline=LINE,width=2)
+    d.text((28,y0-44),sel[2] if sel else "A1",font=font(34,False),fill=INK)
+    d.rectangle([122,y0-48,W-16,y0-10],outline=LINE,width=2)
+    d.text((140,y0-44),sel[3] if sel else "",font=font(34,False),fill=INK)
     # column letters
     x=64
     d.rectangle([0,y0,64,y0+52],fill=GREY,outline=LINE)
@@ -120,7 +120,7 @@ def typed(full,t,t0,t1):
 def frame(t):
     img=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(img)
     if t<3.0:  # hook over zoomed rent grid
-        headline(d,"Still chasing rent across your units?",70,78)
+        headline(d,"Managing 2-10 rental units?",70,78)
         rows=[["Jun 2026","Maple St","$2,400","","$2,400"],
               ["Jun 2026","Oak Ave","$1,350","$0","$1,350"]]
         y=sheet(d,"Monthly Income",["Month","Property","Due","Received","Balance"],rows,[170,240,150,200,256],y0=430,fs=42)
@@ -167,14 +167,12 @@ def frame(t):
         tabs(d,"Dashboard",y+26)
         if p>=1: headline(d,"No formulas to write.",y+150,60,GREEN)
     else:  # CTA
-        headline(d,"Start free.",240,92,GREEN)
-        headline(d,"Free lite tracker — link in bio",430,60)
-        headline(d,"Full version $24 once",620,72)
-        headline(d,"No monthly fee. Excel + Google Sheets.",760,52)
-        rows=[["Jun 2026","Maple St","$2,400","$2,400","$0  PAID"],
-              ["Jun 2026","Oak Ave","$1,350","$0","$1,350"]]
-        y=sheet(d,"Monthly Income",["Month","Property","Due","Received","Balance"],rows,[170,240,150,200,256],y0=980,fs=42)
-        tabs(d,"Monthly Income",y+26)
+        headline(d,"Start free.",300,100,GREEN)
+        headline(d,"Free lite tracker",520,72)
+        headline(d,"link in bio",630,60)
+        headline(d,"Full version $24 once",830,76)
+        headline(d,"No monthly subscription.",960,60)
+        headline(d,"Excel + Google Sheets",1090,52)
     caption(d,t)
     return img
 
@@ -192,7 +190,7 @@ def main():
     parts=[]
     for k,(s,e,cap,spoken) in enumerate(SEG):
         mp3=f"/tmp/seg{k}.mp3"
-        subprocess.run([sys.executable,"-m","edge_tts","--voice","en-US-GuyNeural","--rate=+12%",
+        subprocess.run([sys.executable,"-m","edge_tts","--voice","en-US-GuyNeural","--rate=-8%",
             "--text",spoken,"--write-media",mp3],check=True)
         parts.append((s,mp3))
     inputs=[]; filt=[]
