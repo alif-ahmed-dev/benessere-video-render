@@ -77,12 +77,12 @@ def frame(t):
         rows = [["Month", "Property", "Due", "Received", "Balance"],
                 ["Jun 2026", "Maple St Duplex", "$2,400", "$2,400", "$0"],
                 ["Jun 2026", "Oak Ave House", "$1,350", "$0", "$1,350"],
-                ["Mar 2026", "Maple St Duplex", "$2,400", "$2,400", "late fee $50"]]
+                ["Mar 2026", "Maple St Duplex", "$2,400", "$2,400", "+$50 late"]]
         hl = 1 if t < 7 else 2
-        table(d, 40, 760, [190, 330, 160, 190, 200], rows, fs=36, highlight=hl)
+        table(d, 30, 760, [165, 320, 150, 180, 205], rows, fs=33, highlight=hl)
         headline(d, "Paid shows. Overdue shows." if t >= 7 else "Type what you received.",
                  1400, 60, GREEN if t >= 7 else INK)
-        headline(d, "Balance due = formula. Sample data.", 1520, 40)
+        headline(d, "Balance due = formula. Sample data.", 1600, 40)
     elif t < 18:  # expenses
         headline(d, "Add each bill or repair", 150, 64)
         rows = [["Date", "Property", "Category", "Amount"],
