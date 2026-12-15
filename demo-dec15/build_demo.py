@@ -8,7 +8,7 @@ import os, subprocess, sys
 try:
     from PIL import Image, ImageDraw, ImageFont
 except ImportError:
-    subprocess.run([sys.executable,"-m","pip","install","--quiet","pillow"],check=True)
+    subprocess.run([sys.executable,"-m","pip","install","--quiet","--break-system-packages","pillow"],check=True)
     from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS, DUR = 1080, 1920, 30, 30
