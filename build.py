@@ -1,9 +1,3 @@
-import os,sys
-if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),"demo-dec15","RUN")):
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),"demo-dec15"))
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-    exec(open(os.path.join("demo-dec15","build_demo.py")).read())
-    raise SystemExit(0)
 #!/usr/bin/env python3
 """Render the V19 promo (17.0 s, 1080x1920, 30 fps) — EXACT-COPY
 REBUILD from MEASURED data (v19/motion/handoff-spec.md): three hard
