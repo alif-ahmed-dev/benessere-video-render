@@ -122,8 +122,33 @@ os.makedirs("frames_tmp", exist_ok=True)
 os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
 for i in range(FPS * DUR):
     frame(i / FPS).save(f"frames_tmp/{i:04d}.png")
-subprocess.run(["ffmpeg", "-y", "-framerate", str(FPS), "-i", "frames_tmp/%04d.png",
-                "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-                "-t", str(DUR), "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-shortest", OUT], check=True)
+# --- Voiceover: Edge-TTS, voice only, no music (halal) ---
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "edge-tts"], check=True)
+SEGS = [
+    (0.3, 3.6, "Two to ten units, and rent still tracked in texts?"),
+    (4.3, 6.4, "This sheet shows due, paid, and overdue per unit."),
+    (11.3, 6.4, "Log a repair, totals update."),
+    (18.3, 6.4, "Twenty-two thousand five hundred due, twenty-one thousand one fifty collected, thirteen fifty overdue."),
+    (25.2, 4.6, "Annual summary, ready. Twenty-four dollars, once. No monthly fee."),
+]
+def dur_of(p):
+    r = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration",
+                        "-of","csv=p=0",p], capture_output=True, text=True)
+    return float(r.stdout.strip())
+inputs, filters = [], []
+for i,(start,window,text) in enumerate(SEGS):
+    mp3 = f"voice_{i}.mp3"
+    subprocess.run([sys.executable,"-m","edge_tts","--voice","en-US-GuyNeural",
+                    "--rate=+8%","--text",text,"--write-media",mp3], check=True)
+    d = dur_of(mp3)
+    tempo = max(1.0, d/window)
+    print(f"seg{i} start={start} dur={d:.2f} window={window} tempo={tempo:.2f}")
+    inputs += ["-i", mp3]
+    ms = int(start*1000)
+    filters.append(f"[{i+1}:a]atempo={tempo:.3f},adelay={ms}|{ms}[a{i}]")
+mix = "".join(f"[a{i}]" for i in range(len(SEGS))) + f"amix=inputs={len(SEGS)}:normalize=0,apad,atrim=0:{DUR},loudnorm=I=-16:TP=-1.5[aout]"
+subprocess.run(["ffmpeg","-y","-framerate",str(FPS),"-i","frames_tmp/%04d.png"] + inputs +
+               ["-filter_complex",";".join(filters+[mix]),"-map","0:v","-map","[aout]",
+                "-t",str(DUR),"-c:v","libx264","-pix_fmt","yuv420p","-r",str(FPS),
+                "-c:a","aac","-b:a","160k",OUT], check=True)
 print("DONE", OUT)
