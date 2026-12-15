@@ -38,9 +38,8 @@ SEG=[
  (0.2,3.0,"Managing 2-10 rental units?","Managing two to ten rental units?"),
  (3.0,8.6,"Stop tracking rent across scattered texts and spreadsheets.","Stop tracking rent across scattered texts and spreadsheets."),
  (8.6,13.6,"See what is due, paid, or overdue for each unit.","See what's due, paid, or overdue for each unit."),
- (13.6,19.6,"Track repairs.","Track repairs."),
- (19.6,25.6,"Monitor income and expenses. Review your year in one spreadsheet.","Monitor rental income and expenses, and review your year in one simple spreadsheet."),
- (25.6,29.8,"Pay just $24 once. No monthly subscription.","Pay just twenty-four dollars once. No monthly subscription."),
+ (13.6,21.5,"Track repairs. Monitor income and expenses in one spreadsheet.","Track repairs, monitor rental income and expenses, and review your year in one simple spreadsheet."),
+ (25.6,29.8,"Start free — link in bio. Full version $24 once.","Start free, link in bio. Pay just twenty-four dollars once. No monthly subscription."),
 ]
 
 def caption(d,t):
@@ -190,7 +189,7 @@ def main():
     parts=[]
     for k,(s,e,cap,spoken) in enumerate(SEG):
         mp3=f"/tmp/seg{k}.mp3"
-        subprocess.run([sys.executable,"-m","edge_tts","--voice","en-US-GuyNeural","--rate=-8%",
+        subprocess.run([sys.executable,"-m","edge_tts","--voice","en-US-GuyNeural","--rate=-5%",
             "--text",spoken,"--write-media",mp3],check=True)
         parts.append((s,mp3))
     inputs=[]; filt=[]
